@@ -1,0 +1,16 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+
+# Distribution / packaging
+build/
+*.egg-info/
+dist/
+
+# Unit test / coverage reports
+.coverage
+
+# Environments
+venv/
+
+# VS Code project settings
+.vscode
