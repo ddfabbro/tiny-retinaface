@@ -1,8 +1,3 @@
----
-hide:
-  - navigation
----
-
 # Tiny RetinaFace
 
 **Face detection in a 2 MB package. Weights included, works offline.**
@@ -70,7 +65,7 @@ import cv2
 image = cv2.cvtColor(cv2.imread("photo.jpg"), cv2.COLOR_BGR2RGB)
 ```
 
-There are more [examples on GitHub](https://github.com/ddfabbro/tiny-retinaface/tree/master/examples): cropping faces, blurring faces and using a webcam.
+See the [API](api.md) for all options. There are more [examples on GitHub](https://github.com/ddfabbro/tiny-retinaface/tree/master/examples): cropping faces, blurring faces and using a webcam.
 
 ## Command line
 
@@ -81,18 +76,6 @@ tiny-retinaface photo.jpg
 ```
 
 Add `--draw faces.jpg` to save a copy with the faces drawn on it, and see `tiny-retinaface --help` for the other options.
-
-## API
-
-::: tiny_retinaface
-    options:
-      members:
-        - detect_faces
-        - read_image
-        - read_image_url
-        - draw_faces
-        - Face
-        - Point
 
 ## License
 

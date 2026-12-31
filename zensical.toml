@@ -4,12 +4,19 @@ site_description = "Lightweight face detection and facial landmarks in Python"
 site_url = "https://ddfabbro.com/tiny-retinaface/"
 repo_url = "https://github.com/ddfabbro/tiny-retinaface"
 repo_name = "ddfabbro/tiny-retinaface"
+extra_css = ["style.css"]
+nav = [{ "Get started" = "index.md" }, { "API" = "api.md" }]
 
 [project.theme]
+logo = "logo.svg"
+favicon = "logo.svg"
 features = ["content.code.copy", "toc.follow"]
 
+[project.theme.font]
+text = "Hanken Grotesk"
+code = "Roboto Mono"
+
 [project.theme.icon]
-logo = "lucide/scan-face"
 repo = "fontawesome/brands/github"
 
 [[project.theme.palette]]
@@ -26,12 +33,16 @@ toggle.name = "Switch to light mode"
 
 [project.plugins.mkdocstrings.handlers.python]
 paths = ["."]
+inventories = ["https://docs.python.org/3/objects.inv", "https://numpy.org/doc/stable/objects.inv"]
 
 [project.plugins.mkdocstrings.handlers.python.options]
+# Show types as they are written in the code, such as cv2.error instead of error
+annotations_path = "source"
 group_by_category = false
-heading_level = 3
+docstring_section_style = "list"
+heading_level = 2
 separate_signature = true
 show_root_toc_entry = false
-# The tables below each signature already list the types
+# The list below each signature already has the types
 show_signature_annotations = false
 show_source = false
