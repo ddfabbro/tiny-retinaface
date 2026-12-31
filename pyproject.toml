@@ -32,7 +32,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-dev = ["pre-commit==4.7.0", "pytest==9.2.0", "pytest-cov==7.1.0", "ruff==0.17.7", "uv==0.13.17"]
+dev = ["mypy==2.5.0", "pre-commit==4.7.0", "pytest==9.2.0", "pytest-cov==7.1.0", "ruff==0.17.7", "uv==0.13.17"]
 
 [project.scripts]
 tiny-retinaface = "tiny_retinaface.cli:main"
@@ -52,3 +52,16 @@ tiny_retinaface = ["py.typed", "weights.onnx"]
 # Ignore releases newer than this, in case a compromised one is published.
 # Keep in sync with the cooldown in .github/dependabot.yml.
 exclude-newer = "14 days"
+
+[tool.mypy]
+strict = true
+files = ["tiny_retinaface", "examples", "tests"]
+
+[[tool.mypy.overrides]]
+module = "onnxruntime.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+allow_untyped_defs = true
+allow_untyped_calls = true

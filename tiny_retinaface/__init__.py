@@ -86,7 +86,7 @@ def detect_faces(
     )
 
     if not is_inputs_grayscale_batch(inputs) and not is_inputs_color_batch(inputs):
-        results = results[0]
+        return results[0]
 
     return results
 

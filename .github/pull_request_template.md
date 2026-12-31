@@ -5,5 +5,5 @@
 ## Checklist
 
 - [ ] Tests cover the change
-- [ ] `ruff format --check .`, `ruff check .` and `pytest` pass
+- [ ] `ruff format --check .`, `ruff check .`, `mypy` and `pytest` pass
 - [ ] `CHANGELOG.md` is updated, if users will notice the change
