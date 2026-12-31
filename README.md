@@ -38,8 +38,8 @@ Face(
         Point(x=187, y=345),
         Point(x=177, y=362),
         Point(x=165, y=376),
-        Point(x=188, y=374)
-    ]
+        Point(x=188, y=374),
+    ],
 )
 ```
 
