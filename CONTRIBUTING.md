@@ -6,7 +6,11 @@ improvements are welcome.
 For anything larger than a small fix, please
 [open an issue](https://github.com/ddfabbro/tiny-retinaface/issues/new/choose)
 first so we can agree on the approach. To report a vulnerability, follow the
-[security policy](SECURITY.md) instead.
+[security policy](SECURITY.md) instead. For questions and ideas, use
+[Discussions](https://github.com/ddfabbro/tiny-retinaface/discussions).
+
+Everyone taking part is expected to follow the
+[code of conduct](CODE_OF_CONDUCT.md).
 
 ## Development setup
 
