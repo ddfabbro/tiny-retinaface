@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The weights ship as `retinaface/weights.onnx` instead of a Python module, so
+  `retinaface.weights` no longer exists.
+
 ### Removed
 
 - Support for Python 3.9 and 3.10.

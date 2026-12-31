@@ -24,6 +24,9 @@ Homepage = "https://github.com/ddfabbro/tiny-retinaface"
 [tool.setuptools]
 packages = ["retinaface"]
 
+[tool.setuptools.package-data]
+retinaface = ["weights.onnx"]
+
 [tool.uv]
 # Ignore releases newer than this, in case a compromised one is published.
 # Keep in sync with the cooldown in .github/dependabot.yml.

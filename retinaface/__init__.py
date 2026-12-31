@@ -1,11 +1,13 @@
+from pathlib import Path
+
 import onnxruntime as ort
 
 from .checks import check_inputs, is_inputs_color_batch, is_inputs_grayscale_batch
 from .postprocess import postprocess
 from .preprocess import preprocess
 from .utils import draw_faces, read_image, read_image_url
-from .weights import WEIGHTS
 
+WEIGHTS_PATH = Path(__file__).with_name("weights.onnx")
 ONNX_SESSION = None
 
 
@@ -58,7 +60,7 @@ def detect_faces(inputs, **kwargs):
     processed_inputs = preprocess(inputs)
 
     if ONNX_SESSION is None:
-        ONNX_SESSION = ort.InferenceSession(WEIGHTS)
+        ONNX_SESSION = ort.InferenceSession(str(WEIGHTS_PATH))
 
     outputs = ONNX_SESSION.run(None, {"input": processed_inputs})
     results = postprocess(outputs, *processed_inputs.shape, **kwargs)
