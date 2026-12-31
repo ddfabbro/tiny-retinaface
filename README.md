@@ -96,12 +96,6 @@ Add `--draw faces.jpg` to save a copy with the faces drawn on it, and see `tiny-
 - [Blur faces](https://github.com/ddfabbro/tiny-retinaface/blob/master/examples/blur_faces.py) for privacy
 - [Webcam](https://github.com/ddfabbro/tiny-retinaface/blob/master/examples/webcam.py) detection
 
-## When not to use it
-
-- **You need the highest accuracy.** The model is a small RetinaFace, with a MobileNet 0.25 backbone. Larger models find more small, blurred or partly hidden faces.
-- **You need to recognize people.** This finds where faces are, not whose they are.
-- **You need it for commercial work.** The code is MIT, but the weights were trained on data restricted to non-commercial use, so check those terms first.
-
 ## Acknowledgements
 
 - Original RetinaFace implementation: [deepinsight/insightface](https://github.com/deepinsight/insightface)
