@@ -26,6 +26,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `from tiny_retinaface import ...`. The PyPI name is still `tiny-retinaface`.
   When upgrading an environment that also has `retina-face`, reinstall
   `retina-face` afterwards to restore the files 0.1.0 overwrote.
+- **Breaking:** `detect_faces` takes one image instead of also taking batches, and
+  its parameter is called `image` instead of `inputs`. Replace
+  `detect_faces(images)` with `[detect_faces(image) for image in images]`, which is
+  as fast or faster. The result now has a precise type, `list[Face]`, and
+  channels-first images raise an error instead of being read as a batch.
 - `detect_faces` raises a `TypeError` for unknown options, such as a misspelled
   `score_threshold`, instead of ignoring them.
 - `detect_faces` raises a `ValueError` for empty images and negative options, and

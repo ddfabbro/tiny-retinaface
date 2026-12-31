@@ -12,7 +12,7 @@ Tiny RetinaFace finds faces and five facial landmarks (eyes, nose and mouth corn
 
 - **Nothing else to download.** The weights are inside the package, so it works in containers, on servers and on devices without internet access.
 - **Runs on the CPU.** It only needs NumPy, OpenCV and ONNX Runtime, not PyTorch, TensorFlow or CUDA.
-- **One function.** `detect_faces` takes a NumPy array, in color or grayscale, single or batched.
+- **One function.** `detect_faces` takes an image as a NumPy array, in color or grayscale, and returns a list of faces.
 
 ![Faces detected in the World's Largest Selfie](https://github.com/ddfabbro/tiny-retinaface/blob/master/images/results.jpg?raw=true)
 
@@ -67,16 +67,6 @@ Right and left are the person's own. Boxes are not clipped to the image, so a fa
 | `score_threshold` | `0.9` | Lower it to find more faces, at the cost of more false detections. The image above uses `0.1`. |
 | `nms_threshold` | `0.4` | Overlap above which two boxes count as the same face. |
 | `top_scores` | `10000` | Maximum number of detections to consider. |
-
-### Batches
-
-Stack images of the same size to process them together. The result is one list of faces per image:
-
-```python
-import numpy as np
-
-faces_per_image = detect_faces(np.stack([image1, image2]))
-```
 
 See the [documentation](https://ddfabbro.com/tiny-retinaface/) for the full API.
 

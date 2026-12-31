@@ -47,16 +47,6 @@ Lower `score_threshold` to find more faces, at the cost of more false detections
 faces = detect_faces(image, score_threshold=0.1)
 ```
 
-### Process a batch
-
-Stack images of the same size to process them together. The result is one list of faces per image:
-
-```python
-import numpy as np
-
-faces_per_image = detect_faces(np.stack([image1, image2]))
-```
-
 ### Use your own arrays
 
 Images are RGB or grayscale arrays with pixel values from 0 to 255. OpenCV loads images as BGR, so convert them first:
