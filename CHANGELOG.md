@@ -39,6 +39,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   files from `file://` URLs before. Use `read_image` for those.
 - The dependencies have minimum versions: NumPy 1.24, OpenCV 4.7 and ONNX Runtime
   1.15.
+- `detect_faces` is faster, because it only decodes the likely faces.
+- `top_scores=0` means no limit. It returned no faces before.
 - `read_image` and `read_image_url` return `None` for empty files, as they do for
   other files that are not images, instead of raising an OpenCV error.
 - The package includes `THIRD_PARTY_NOTICES.md`, which documents the origin of the

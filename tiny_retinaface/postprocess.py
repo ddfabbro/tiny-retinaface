@@ -46,34 +46,6 @@ def rebuild_pts(pts: np.ndarray, anchors: np.ndarray) -> np.ndarray:
     return pts
 
 
-def filter_results(
-    boxes: np.ndarray,
-    scores: np.ndarray,
-    pts: np.ndarray,
-    score_threshold: float,
-    top_scores: int,
-    nms_threshold: float,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    scores = scores[:, 1]
-
-    mask = scores > score_threshold
-    boxes, scores, pts = boxes[mask], scores[mask], pts[mask]
-
-    order = scores.argsort()[::-1][:top_scores]
-    boxes, scores, pts = boxes[order], scores[order], pts[order]
-
-    # OpenCV accepts arrays here, but its type hints only allow sequences
-    indices = cv2.dnn.NMSBoxes(
-        boxes,  # type: ignore[arg-type]
-        scores,  # type: ignore[arg-type]
-        score_threshold,
-        nms_threshold,
-    )
-    boxes, scores, pts = boxes[indices], scores[indices], pts[indices]
-
-    return boxes, scores, pts
-
-
 def postprocess(
     outputs: Sequence[np.ndarray],
     width: int,
@@ -84,20 +56,25 @@ def postprocess(
     nms_threshold: float,
 ) -> list[Face]:
     boxes, scores, pts = (output[0] for output in outputs)
-
+    scores = scores[:, 1]
     anchors = generate_anchors(width, height)
+
+    # Few anchors pass the threshold, so select them before decoding
+    keep = scores > score_threshold
+    boxes, scores, pts, anchors = boxes[keep], scores[keep], pts[keep], anchors[keep]
+
     boxes = rebuild_boxes(boxes, anchors)
     pts = rebuild_pts(pts, anchors)
     boxes *= [width, height] * 2
     pts *= [width, height] * 5
 
-    boxes, scores, pts = filter_results(
-        boxes,
+    indices = cv2.dnn.NMSBoxes(
+        boxes.tolist(),
         scores,
-        pts,
         score_threshold,
-        top_scores,
         nms_threshold,
+        top_k=top_scores,
     )
+    faces = zip(boxes[indices], scores[indices], pts[indices], strict=True)
 
-    return [create_face(*face) for face in zip(boxes, scores, pts, strict=True)]
+    return [create_face(*face) for face in faces]

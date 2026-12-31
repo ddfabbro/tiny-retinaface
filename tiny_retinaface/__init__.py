@@ -40,6 +40,7 @@ def detect_faces(
         score_threshold: Ignore detections scoring below this. Lower it to find more
             faces, at the cost of more false detections.
         top_scores: Maximum number of detections to consider, best scores first.
+            0 means no limit.
         nms_threshold: Overlap above which two boxes count as the same face.
 
     Returns:
