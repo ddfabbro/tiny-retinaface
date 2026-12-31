@@ -65,6 +65,21 @@ def test_detect_face_image_url(test_image_url):
     assert len(faces) == 22
 
 
+def test_detect_face_options(test_image_path):
+    image = read_image(test_image_path)
+
+    assert len(detect_faces(image, score_threshold=0.1)) == 42
+    assert len(detect_faces(image, top_scores=1)) == 1
+    assert len(detect_faces(image, nms_threshold=1.0)) > 22
+
+
+def test_unknown_option(test_image_path):
+    image = read_image(test_image_path)
+
+    with pytest.raises(TypeError, match="score_treshold"):
+        detect_faces(image, score_treshold=0.1)
+
+
 def test_draw_faces(test_image_path):
     image = read_image(test_image_path)
     faces = detect_faces(image)
