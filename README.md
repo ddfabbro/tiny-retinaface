@@ -76,6 +76,8 @@ import numpy as np
 faces_per_image = detect_faces(np.stack([image1, image2]))
 ```
 
+See the [documentation](https://ddfabbro.com/tiny-retinaface/) for the full API.
+
 ## Command line
 
 Pass image paths or URLs to get one line of JSON per image:
