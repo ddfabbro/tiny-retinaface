@@ -1,8 +1,10 @@
 # Tiny RetinaFace
 
-![ci](https://github.com/ddfabbro/tiny-retinaface/actions/workflows/ci.yaml/badge.svg)
-![python](https://img.shields.io/badge/python-3.11+-blue)
-![license](https://img.shields.io/badge/license-MIT-blue)
+[![ci](https://github.com/ddfabbro/tiny-retinaface/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/ddfabbro/tiny-retinaface/actions/workflows/ci.yaml)
+[![coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/ddfabbro/tiny-retinaface/actions/workflows/ci.yaml)
+[![pypi](https://img.shields.io/pypi/v/tiny-retinaface)](https://pypi.org/project/tiny-retinaface/)
+[![python](https://img.shields.io/badge/python-3.11+-blue)](https://pypi.org/project/tiny-retinaface/)
+[![license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/ddfabbro/tiny-retinaface/blob/master/LICENSE)
 
 **Face detection in a 2 MB package. Weights included, works offline.**
 
