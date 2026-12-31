@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using the metadata below.
+title: Tiny RetinaFace
+abstract: Lightweight RetinaFace face detection and facial landmarks in Python with ONNX Runtime.
+type: software
+authors:
+  - given-names: Davi A D
+    family-names: Fabbro
+repository-code: https://github.com/ddfabbro/tiny-retinaface
+license: MIT
+keywords:
+  - face-detection
+  - facial-landmarks
+  - retinaface
+  - onnx
+references:
+  - type: conference-paper
+    title: "RetinaFace: Single-Shot Multi-Level Face Localisation in the Wild"
+    authors:
+      - given-names: Jiankang
+        family-names: Deng
+      - given-names: Jia
+        family-names: Guo
+      - given-names: Evangelos
+        family-names: Ververas
+      - given-names: Irene
+        family-names: Kotsia
+      - given-names: Stefanos
+        family-names: Zafeiriou
+    collection-title: CVPR
+    year: 2020
