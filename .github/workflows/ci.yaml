@@ -85,7 +85,8 @@ jobs:
         run: uv run --no-sync pytest tests/ --cov=tiny_retinaface --cov-report term-missing --cov-fail-under=100
 
   test-lowest-dependencies:
-    runs-on: ubuntu-26.04
+    # ONNX Runtime 1.15 can't be loaded on newer Ubuntu versions
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
