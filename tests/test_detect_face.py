@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from retinaface import read_image, read_image_url, detect_faces, draw_faces
+from retinaface import detect_faces, draw_faces, read_image, read_image_url
 
 
 @pytest.fixture
@@ -78,7 +78,7 @@ def test_draw_faces(test_image_path):
     "image, exception",
     [
         ("test.jpg", TypeError),  # Image path
-        (np.zeros((230400)), ValueError),  # Flat image
+        (np.zeros(230400), ValueError),  # Flat image
         (np.zeros((320, 240, 1)), ValueError),  # Invalid number of channels
         (np.zeros((320, 240, 2)), ValueError),  # Grayscale alpha batch
         (np.zeros((320, 240, 4)), ValueError),  # RGBA batch

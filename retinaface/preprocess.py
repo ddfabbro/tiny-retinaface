@@ -1,6 +1,6 @@
 import numpy as np
 
-from .checks import is_inputs_grayscale, is_inputs_grayscale_batch, is_inputs_color
+from .checks import is_inputs_color, is_inputs_grayscale, is_inputs_grayscale_batch
 
 MEAN = np.array([104, 117, 127], dtype=np.int16)
 

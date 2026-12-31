@@ -1,9 +1,9 @@
 import onnxruntime as ort
 
-from .checks import check_inputs, is_inputs_grayscale_batch, is_inputs_color_batch
-from .preprocess import preprocess
+from .checks import check_inputs, is_inputs_color_batch, is_inputs_grayscale_batch
 from .postprocess import postprocess
-from .utils import read_image, read_image_url, draw_faces
+from .preprocess import preprocess
+from .utils import draw_faces, read_image, read_image_url
 from .weights import WEIGHTS
 
 ONNX_SESSION = None
@@ -70,8 +70,8 @@ def detect_faces(inputs, **kwargs):
 
 
 __all__ = [
-    detect_faces,
-    read_image,
-    read_image_url,
-    draw_faces,
+    "detect_faces",
+    "draw_faces",
+    "read_image",
+    "read_image_url",
 ]
