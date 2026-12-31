@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `from retinaface import *` no longer raises a `TypeError`.
+- Importing the package no longer fails with OpenCV 4.10 and older.
 
 ## [0.1.0] - 2025-09-13
 

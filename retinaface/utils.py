@@ -5,7 +5,7 @@ import numpy as np
 
 COLOR_MODES = {
     "GRAYSCALE": cv2.IMREAD_GRAYSCALE,
-    "COLOR": cv2.IMREAD_COLOR_RGB,
+    "COLOR": cv2.IMREAD_COLOR,
 }
 
 SCALING_FACTOR = 0.2
@@ -25,6 +25,11 @@ LANDMARKS_COLORS = [
 def decode_image(image, color_mode):
     image = np.frombuffer(image, np.uint8)
     image = cv2.imdecode(image, COLOR_MODES[color_mode])
+
+    # BGR -> RGB (cv2.IMREAD_COLOR_RGB requires OpenCV 4.11)
+    if color_mode == "COLOR" and image is not None:
+        image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+
     return image
 
 
