@@ -1,0 +1,24 @@
+"""Save each face in an image to its own file.
+
+Usage: python examples/crop_faces.py images/test.jpg faces/
+"""
+
+import sys
+from pathlib import Path
+
+import cv2
+
+from tiny_retinaface import detect_faces, read_image
+
+image_path, output_dir = sys.argv[1:]
+output_dir = Path(output_dir)
+output_dir.mkdir(parents=True, exist_ok=True)
+
+image = read_image(image_path)
+
+for i, face in enumerate(detect_faces(image)):
+    # Boxes can start outside the image when a face is partly out of frame
+    left, top = max(face.x, 0), max(face.y, 0)
+    crop = image[top : face.y + face.height, left : face.x + face.width]
+
+    cv2.imwrite(str(output_dir / f"{i}.jpg"), cv2.cvtColor(crop, cv2.COLOR_RGB2BGR))

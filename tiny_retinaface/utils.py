@@ -1,11 +1,19 @@
+import os
+from collections.abc import Iterable
+from pathlib import Path
+from typing import Any, Literal
 from urllib.request import urlopen
 
 import cv2
 import numpy as np
 
+from .types import Face
+
+ColorMode = Literal["COLOR", "GRAYSCALE"]
+
 COLOR_MODES = {
     "GRAYSCALE": cv2.IMREAD_GRAYSCALE,
-    "COLOR": cv2.IMREAD_COLOR_RGB,
+    "COLOR": cv2.IMREAD_COLOR,
 }
 
 SCALING_FACTOR = 0.2
@@ -25,10 +33,19 @@ LANDMARKS_COLORS = [
 def decode_image(image, color_mode):
     image = np.frombuffer(image, np.uint8)
     image = cv2.imdecode(image, COLOR_MODES[color_mode])
+
+    # BGR -> RGB (cv2.IMREAD_COLOR_RGB requires OpenCV 4.11)
+    if color_mode == "COLOR" and image is not None:
+        image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+
     return image
 
 
-def read_image(path, color_mode="COLOR"):
+# These return None if the file is not an image. `| Any` stands for that, so that
+# type checkers don't require a None check on every call.
+def read_image(
+    path: str | os.PathLike[str], color_mode: ColorMode = "COLOR"
+) -> np.ndarray | Any:
     with open(path, "rb") as f:
         image = f.read()
 
@@ -37,7 +54,7 @@ def read_image(path, color_mode="COLOR"):
     return image
 
 
-def read_image_url(url, color_mode="COLOR"):
+def read_image_url(url: str, color_mode: ColorMode = "COLOR") -> np.ndarray | Any:
     with urlopen(url) as response:
         image = response.read()
 
@@ -46,7 +63,9 @@ def read_image_url(url, color_mode="COLOR"):
     return image
 
 
-def draw_faces(image, faces, filename=None):
+def draw_faces(
+    image: np.ndarray, faces: Iterable[Face], filename: str | None = None
+) -> np.ndarray:
     image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
 
     for face in faces:
@@ -67,6 +86,9 @@ def draw_faces(image, faces, filename=None):
             cv2.circle(image, center, rel_size, color, -1)
 
     if filename:
-        cv2.imwrite(filename, image)
+        # Unlike cv2.imwrite, this supports non-ASCII paths on Windows and raises an
+        # error if the file can't be written
+        _, data = cv2.imencode(Path(filename).suffix, image)
+        Path(filename).write_bytes(data)
 
     return cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
