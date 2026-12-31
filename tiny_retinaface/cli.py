@@ -6,7 +6,7 @@ from dataclasses import asdict
 
 import cv2
 
-from . import Face, detect_faces, draw_faces, read_image, read_image_url
+from . import Face, __version__, detect_faces, draw_faces, read_image, read_image_url
 
 
 def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
@@ -33,6 +33,9 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
         "--draw",
         metavar="FILE",
         help="save the image with its faces drawn to FILE (single image only)",
+    )
+    parser.add_argument(
+        "--version", action="version", version=f"%(prog)s {__version__}"
     )
     args = parser.parse_args(argv)
 

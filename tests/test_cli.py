@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from tiny_retinaface import detect_faces, read_image
+from tiny_retinaface import __version__, detect_faces, read_image
 from tiny_retinaface.cli import main
 
 IMAGE = str(Path(__file__).parent.parent / "images" / "test.jpg")
@@ -63,6 +63,14 @@ def test_errors(tmp_path, capsys):
 @pytest.mark.parametrize("output", ["missing/output.jpg", "output.txt"])
 def test_draw_errors(tmp_path, output):
     assert main([IMAGE, "--draw", str(tmp_path / output)]) == 1
+
+
+def test_version(capsys):
+    with pytest.raises(SystemExit) as error:
+        main(["--version"])
+
+    assert error.value.code == 0
+    assert capsys.readouterr().out == f"tiny-retinaface {__version__}\n"
 
 
 def test_url(capsys):

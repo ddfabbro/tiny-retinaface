@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Face` and `Point` can be imported from the package.
 - `tiny_retinaface.__version__`.
 - `tiny-retinaface` command, which detects faces in image files and URLs and
-  prints them as JSON.
+  prints them as JSON. `--version` prints the installed version.
 - Examples for cropping faces, blurring faces and using a webcam.
 - `read_image_url` has a `timeout` option, 30 seconds by default. It could wait
   forever before.
