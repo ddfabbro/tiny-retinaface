@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `tiny-retinaface` command, which detects faces in image files and URLs and
+  prints them as JSON.
+- Examples for cropping faces, blurring faces and using a webcam.
+
 ### Removed
 
 - Support for Python 3.9 and 3.10.
@@ -14,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `from retinaface import *` no longer raises a `TypeError`.
+- `draw_faces` raises an error when it can't save the image, instead of ignoring
+  it, and supports non-ASCII paths on Windows.
 
 ## [0.1.0] - 2025-09-13
 
