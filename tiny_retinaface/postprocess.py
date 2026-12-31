@@ -13,18 +13,21 @@ V_C = 0.1
 V_S = 0.2
 
 
-@lru_cache(maxsize=len(ANCHOR_STRIDES))
-def generate_anchors(
-    stride: int, sizes: tuple[int, ...], width: int, height: int
-) -> np.ndarray:
-    nx = math.ceil(width / stride)
-    ny = math.ceil(height / stride)
-    ns = len(sizes)
-    xx, yy = np.meshgrid(range(nx), range(ny))
-    xy = np.column_stack((xx.ravel(), yy.ravel()))
-    xy = (xy + 0.5) * stride / [width, height]
-    wh = np.array(sizes)[:, np.newaxis] / [width, height]
-    return np.hstack((np.repeat(xy, ns, axis=0), np.tile(wh, (nx * ny, 1))))
+@lru_cache(maxsize=1)
+def generate_anchors(width: int, height: int) -> np.ndarray:
+    anchors = []
+    for stride, sizes in zip(ANCHOR_STRIDES, ANCHOR_SIZES, strict=True):
+        nx = math.ceil(width / stride)
+        ny = math.ceil(height / stride)
+        ns = len(sizes)
+        xx, yy = np.meshgrid(range(nx), range(ny))
+        xy = np.column_stack((xx.ravel(), yy.ravel()))
+        xy = (xy + 0.5) * stride / [width, height]
+        xy = np.repeat(xy, ns, axis=0)
+        wh = np.array(sizes)[:, np.newaxis] / [width, height]
+        wh = np.tile(wh, (nx * ny, 1))
+        anchors.append(np.hstack((xy, wh)))
+    return np.concatenate(anchors)
 
 
 def rebuild_boxes(boxes: np.ndarray, anchors: np.ndarray) -> np.ndarray:
@@ -82,14 +85,9 @@ def postprocess(
 ) -> list[Face]:
     boxes, scores, pts = (output[0] for output in outputs)
 
-    start = 0
-    for stride, sizes in zip(ANCHOR_STRIDES, ANCHOR_SIZES, strict=True):
-        anchors = generate_anchors(stride, sizes, width, height)
-        end = start + len(anchors)
-        boxes[start:end] = rebuild_boxes(boxes[start:end], anchors)
-        pts[start:end] = rebuild_pts(pts[start:end], anchors)
-        start = end
-
+    anchors = generate_anchors(width, height)
+    boxes = rebuild_boxes(boxes, anchors)
+    pts = rebuild_pts(pts, anchors)
     boxes *= [width, height] * 2
     pts *= [width, height] * 5
 
