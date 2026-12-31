@@ -35,7 +35,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        # macOS runners can take 10 minutes to start, so pull requests skip them
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["windows-latest"]' || '["windows-latest", "macos-latest"]') }}
         # Oldest and newest supported versions. The test job covers the rest.
         python-version: ["3.11", "3.14"]
 
