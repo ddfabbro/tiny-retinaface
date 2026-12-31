@@ -1,3 +1,5 @@
+<img src="https://github.com/ddfabbro/tiny-retinaface/blob/master/docs/logo.svg?raw=true" alt="Tiny RetinaFace logo" width="80">
+
 # Tiny RetinaFace
 
 ![ci](https://github.com/ddfabbro/tiny-retinaface/actions/workflows/ci.yaml/badge.svg)

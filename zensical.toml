@@ -8,6 +8,8 @@ extra_css = ["style.css"]
 nav = [{ "Get started" = "index.md" }, { "API" = "api.md" }]
 
 [project.theme]
+logo = "logo.svg"
+favicon = "logo.svg"
 features = ["content.code.copy", "toc.follow"]
 
 [project.theme.font]
@@ -15,7 +17,6 @@ text = "Hanken Grotesk"
 code = "Roboto Mono"
 
 [project.theme.icon]
-logo = "lucide/scan-face"
 repo = "fontawesome/brands/github"
 
 [[project.theme.palette]]
