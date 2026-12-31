@@ -1,18 +1,24 @@
 version: 2
 
+# The cooldown skips releases newer than 14 days, in case a compromised one is
+# published. It does not delay security updates.
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 14
     groups:
       github-actions:
         patterns: ["*"]
 
-  - package-ecosystem: pip
+  - package-ecosystem: uv
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 14
     # Keep the ranges users install with as wide as possible
     versioning-strategy: increase-if-necessary
     groups:
@@ -23,6 +29,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 14
     groups:
       pre-commit:
         patterns: ["*"]

@@ -10,21 +10,18 @@ first so we can agree on the approach. To report a vulnerability, follow the
 
 ## Development setup
 
-Fork and clone the repository, then install the package in a virtual
-environment with its development dependencies:
+Fork and clone the repository, then use [uv](https://docs.astral.sh/uv/) to
+install the package with the development dependencies locked in `uv.lock`:
 
 ```
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-pip install -e ".[dev]"
+uv sync --extra dev
 ```
 
 Optionally, install the [pre-commit](https://pre-commit.com) hooks to run ruff
 on every commit:
 
 ```
-pip install pre-commit
-pre-commit install
+uv run --extra dev pre-commit install
 ```
 
 ## Checks
@@ -32,13 +29,20 @@ pre-commit install
 CI runs these on every pull request:
 
 ```
-ruff format --check .
-ruff check .
-pytest tests/ --cov=retinaface --cov-report term-missing --cov-fail-under=100
+uv run --extra dev ruff format --check .
+uv run --extra dev ruff check .
+uv run --extra dev pytest tests/ --cov=retinaface --cov-report term-missing --cov-fail-under=100
 ```
 
-Run `ruff format .` to fix formatting. The tests need an internet connection,
+Run `uv run --extra dev ruff format .` to fix formatting. The tests need an internet connection,
 because one of them downloads an image.
+
+## Dependencies
+
+Python packages and GitHub Actions are pinned, and Dependabot updates them once
+a month. To guard against compromised releases, both Dependabot and uv ignore
+versions published in the last 14 days. After changing dependencies in
+`pyproject.toml`, run `uv lock` and commit `uv.lock`.
 
 ## Pull requests
 
@@ -51,8 +55,9 @@ because one of them downloads an image.
 
 For maintainers:
 
-1. In a pull request, update `version` in `pyproject.toml` and move the
-   `Unreleased` entries in `CHANGELOG.md` under the new version and date.
+1. In a pull request, update `version` in `pyproject.toml`, run `uv lock`, and
+   move the `Unreleased` entries in `CHANGELOG.md` under the new version and
+   date.
 2. After merging, tag that commit on `master` with the version, for example
    `0.2.0`, and push the tag. The release workflow publishes the package to
    PyPI and GitHub.
