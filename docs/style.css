@@ -1,0 +1,70 @@
+/* Neutral colors, with blue links */
+[data-md-color-scheme="default"][data-md-color-primary] {
+  --md-default-fg-color: #18181b;
+  --md-typeset-a-color: #1d4f91;
+  --md-accent-fg-color: #1d4f91;
+  --md-code-bg-color: #f4f4f5;
+  --md-code-bg-color--lighter: #f4f4f5b3;
+}
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --md-default-bg-color: #18181b;
+  --md-default-fg-color: #fafafa;
+  --md-typeset-a-color: #bfd7ff;
+  --md-accent-fg-color: #bfd7ff;
+  --md-code-bg-color: #27272a;
+  --md-code-bg-color--lighter: #27272ab3;
+}
+
+/* Large headings, with a line under the title */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  color: var(--md-default-fg-color);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.md-typeset h1 {
+  font-size: 2.1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 0.05rem solid var(--md-default-fg-color--lightest);
+}
+.md-typeset h2 { font-size: 1.6rem; margin-top: 2.4rem; }
+.md-typeset h3 { font-size: 1.15rem; }
+
+/* API: a flat list instead of indented blocks */
+.md-typeset .doc-heading { font-family: var(--md-text-font-family); }
+.md-typeset .doc-heading .doc-object-name { font-family: inherit; }
+.md-typeset .doc-heading .doc-labels { font-size: 0.7rem; vertical-align: middle; }
+.md-typeset .doc-object > .doc-contents:not(.first) { margin-left: 0; padding-left: 0; border-left: 0; }
+.md-typeset .doc-section-title {
+  display: block;
+  margin-top: 1.6rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+.md-typeset .doc-contents > ul:has(> .doc-section-item) { list-style: none; margin: 0; padding: 0; }
+
+/* "name: type Default: value", with the description below. The zero font size
+   hides the punctuation around them. */
+.md-typeset .doc-section-item { margin: 0 0 1rem; font-size: 0; }
+.md-typeset .doc-section-item > b { font-size: 0.75rem; }
+.md-typeset .doc-section-item > code {
+  font-size: 0.7rem;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.md-typeset .doc-section-item > b + code { margin-left: 0.6rem; }
+.md-typeset .doc-section-item > code + code { margin-left: 0.8rem; }
+.md-typeset .doc-section-item > code + code::before {
+  content: "Default: ";
+  font-family: var(--md-text-font-family);
+  font-style: italic;
+}
+.md-typeset .doc-section-item > .doc-md-description { display: block; font-size: 0.75rem; margin-top: 0.2rem; }
+.md-typeset .doc-section-item > .doc-md-description > p { display: block; margin: 0.2rem 0; }
+
+/* Menus: no filled box around the current page */
+.md-nav__link--active,
+.md-nav__link--active:is(:hover, :focus) { background: none !important; font-weight: 700; }

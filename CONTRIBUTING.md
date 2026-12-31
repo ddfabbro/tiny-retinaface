@@ -44,8 +44,8 @@ Windows, and on macOS after merging. They don't need an internet connection.
 
 ## Documentation
 
-The [docs page](https://ddfabbro.com/tiny-retinaface/) is `docs/index.md`, and its
-API section comes from the docstrings. To preview it while you edit:
+The [documentation](https://ddfabbro.com/tiny-retinaface/) is in `docs/`, and its API
+page comes from the docstrings. To preview it while you edit:
 
 ```
 uv run --extra docs zensical serve
