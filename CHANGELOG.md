@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `detect_faces` raises a `TypeError` for unknown options, such as a misspelled
   `score_threshold`, instead of ignoring them.
+- The package includes `THIRD_PARTY_NOTICES.md`, which documents the origin of the
+  bundled weights and the non-commercial terms of their training data.
 
 ### Removed
 
