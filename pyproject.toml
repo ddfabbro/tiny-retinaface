@@ -53,6 +53,9 @@ tiny_retinaface = ["py.typed", "weights.onnx"]
 # Keep in sync with the cooldown in .github/dependabot.yml.
 exclude-newer = "14 days"
 
+[tool.ruff.lint]
+extend-select = ["B", "C4", "I", "PT", "PTH", "RET", "RUF", "SIM", "UP"]
+
 [tool.mypy]
 strict = true
 files = ["tiny_retinaface", "examples", "tests"]
