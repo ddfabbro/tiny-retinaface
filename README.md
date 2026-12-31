@@ -81,4 +81,6 @@ Contributions are welcome. See [CONTRIBUTING.md](https://github.com/ddfabbro/tin
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+The code is licensed under the MIT License. See the [LICENSE](https://github.com/ddfabbro/tiny-retinaface/blob/master/LICENSE) file for details.
+
+The bundled weights were trained by [yakhyo/retinaface-pytorch](https://github.com/yakhyo/retinaface-pytorch) on data that is restricted to non-commercial use. Before using them commercially, see [THIRD_PARTY_NOTICES.md](https://github.com/ddfabbro/tiny-retinaface/blob/master/THIRD_PARTY_NOTICES.md).
