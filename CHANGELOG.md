@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `tiny-retinaface` command, which detects faces in image files and URLs and
   prints them as JSON.
 - Examples for cropping faces, blurring faces and using a webcam.
+- `read_image_url` has a `timeout` option, 30 seconds by default. It could wait
+  forever before.
 
 ### Changed
 
@@ -26,6 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `retina-face` afterwards to restore the files 0.1.0 overwrote.
 - `detect_faces` raises a `TypeError` for unknown options, such as a misspelled
   `score_threshold`, instead of ignoring them.
+- `detect_faces` raises a `ValueError` for empty images and negative `top_scores`,
+  and `read_image` and `read_image_url` for an unknown `color_mode`.
+- `read_image` and `read_image_url` return `None` for empty files, as they do for
+  other files that are not images, instead of raising an OpenCV error.
 - The package includes `THIRD_PARTY_NOTICES.md`, which documents the origin of the
   bundled weights and the non-commercial terms of their training data.
 - The weights ship as `tiny_retinaface/weights.onnx` instead of a Python module, so

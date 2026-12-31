@@ -28,3 +28,6 @@ def check_inputs(inputs: np.ndarray) -> None:
         and not is_inputs_color_batch(inputs)
     ):
         raise ValueError(f"Unsupported inputs shape: {inputs.shape}")
+
+    if inputs.size == 0:
+        raise ValueError(f"Inputs are empty: {inputs.shape}")

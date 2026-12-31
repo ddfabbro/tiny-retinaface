@@ -1,3 +1,5 @@
+"""Lightweight face detection and facial landmarks."""
+
 from pathlib import Path
 from typing import Any
 
@@ -26,43 +28,32 @@ def detect_faces(
     """
     Detect faces in an image or batch of images.
 
-    This function supports both grayscale and RGB images, as well as batches
-    of those images. It returns a list of `Face` objects for each detected face,
-    containing bounding boxes, confidence scores, and facial landmarks.
+    Pixel values must be between 0 and 255, in any data type. Images scaled to
+    between 0 and 1 look black to the model, so no faces are found in them.
 
     Args:
-        inputs (numpy.ndarray): Input image or batch of images.
+        inputs: Image or batch of images, in one of these shapes:
+
             - Grayscale image: `(H, W)`
             - RGB image: `(H, W, 3)`
             - Batch of grayscale images: `(N, H, W)`
             - Batch of RGB images: `(N, H, W, 3)`
-        score_threshold (float, default=0.9): Confidence score threshold.
-        top_scores (int, default=10000): Maximum number of top scores to consider.
-        nms_threshold (float, default=0.4): Non-maximum suppression threshold.
+        score_threshold: Ignore detections scoring below this. Lower it to find more
+            faces, at the cost of more false detections.
+        top_scores: Maximum number of detections to consider, best scores first.
+        nms_threshold: Overlap above which two boxes count as the same face.
 
     Returns:
-        list[Face] or list[list[Face]]: Detected faces.
-            - For single images: a list of `Face` objects.
-            - For batches: a list of lists, where each sublist corresponds to one image.
+        A list of `Face` objects for a single image, or one such list per image for a
+            batch. Type checkers can't tell which, so annotate the result to have it
+            checked: `faces: list[Face] = detect_faces(image)`.
 
-    Note:
-        A `Face` object is a dataclass with the following fields:
-            - score (float): Confidence score of the detection.
-            - x (int): X-coordinate of the top-left corner of the bounding box.
-            - y (int): Y-coordinate of the top-left corner of the bounding box.
-            - width (int): Width of the bounding box.
-            - height (int): Height of the bounding box.
-            - landmarks (list[Point]): Facial landmarks.
+    Raises:
+        TypeError: If `inputs` is not an array.
+        ValueError: If `inputs` is empty or has an unsupported shape, or if
+            `top_scores` is negative.
 
-        A `Point` is a dataclass with the following fields:
-            - x (int): X-coordinate of the landmark.
-            - y (int): Y-coordinate of the landmark.
-
-        The return type depends on the shape of `inputs`, which type checkers can't
-        see, so it is annotated as `list[Any]`. Annotate the result to have it
-        checked: `faces: list[Face] = detect_faces(image)`.
-
-    Example:
+    Examples:
         >>> from tiny_retinaface import read_image, detect_faces
         >>> image = read_image("images/test.jpg")
         >>> faces = detect_faces(image)
@@ -70,6 +61,9 @@ def detect_faces(
     global ONNX_SESSION
 
     check_inputs(inputs)
+
+    if top_scores < 0:
+        raise ValueError(f"top_scores must not be negative: {top_scores}")
 
     processed_inputs = preprocess(inputs)
 

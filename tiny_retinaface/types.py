@@ -5,12 +5,36 @@ import numpy as np
 
 @dataclass
 class Point:
+    """
+    A facial landmark, in pixels.
+
+    Attributes:
+        x: Distance from the left edge of the image.
+        y: Distance from the top edge of the image.
+    """
+
     x: int
     y: int
 
 
 @dataclass
 class Face:
+    """
+    A detected face, with its box and landmarks in pixels.
+
+    The box is not clipped to the image, so a face that is partly out of frame can
+    have negative coordinates or extend past the right and bottom edges.
+
+    Attributes:
+        score: Confidence, from 0 to 1.
+        x: Left edge of the box.
+        y: Top edge of the box.
+        width: Width of the box.
+        height: Height of the box.
+        landmarks: Right eye, left eye, nose, right mouth corner and left mouth
+            corner, in this order. Right and left are the person's own.
+    """
+
     score: float
     x: int
     y: int
