@@ -1,7 +1,7 @@
 # Tiny RetinaFace
 
 ![ci](https://github.com/ddfabbro/tiny-retinaface/actions/workflows/ci.yaml/badge.svg)
-![python](https://img.shields.io/badge/python-3.9+-blue)
+![python](https://img.shields.io/badge/python-3.11+-blue)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
 Tiny RetinaFace is a fast and simplified implementation of [biubug6/Pytorch_Retinaface](https://github.com/biubug6/Pytorch_Retinaface) inference module
