@@ -22,8 +22,6 @@ pip install tiny-retinaface
 
 > **Warning:** Don't install this in the same environment as [`retina-face`](https://pypi.org/project/retina-face/), which DeepFace uses. Both are imported as `retinaface`, so they overwrite each other's files.
 
-For servers and containers without a display, see "Headless OpenCV" below.
-
 ## Usage
 
 ```python
@@ -97,24 +95,6 @@ Add `--draw faces.jpg` to save a copy with the faces drawn on it, and see `tiny-
 - [Crop faces](https://github.com/ddfabbro/tiny-retinaface/blob/master/examples/crop_faces.py) into separate files
 - [Blur faces](https://github.com/ddfabbro/tiny-retinaface/blob/master/examples/blur_faces.py) for privacy
 - [Webcam](https://github.com/ddfabbro/tiny-retinaface/blob/master/examples/webcam.py) detection
-
-## Headless OpenCV
-
-`pip install tiny-retinaface` installs `opencv-python`, which needs graphics libraries that servers and containers often lack. If you get `ImportError: libGL.so.1`, use `opencv-python-headless` instead.
-
-The two can't be installed together. Start from a new environment, install the dependencies yourself, then add Tiny RetinaFace without them:
-
-```
-pip install numpy onnxruntime opencv-python-headless
-pip install --no-deps tiny-retinaface
-```
-
-In a uv project, exclude `opencv-python` in `pyproject.toml`, then run `uv add tiny-retinaface opencv-python-headless`:
-
-```toml
-[tool.uv]
-exclude-dependencies = ["opencv-python"]
-```
 
 ## When not to use it
 
