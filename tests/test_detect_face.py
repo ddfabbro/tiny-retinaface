@@ -189,6 +189,7 @@ def test_detect_face_options(test_image_path):
 
     assert len(detect_faces(image, score_threshold=0.1)) == 42
     assert len(detect_faces(image, top_scores=1)) == 1
+    assert detect_faces(image, top_scores=0) == detect_faces(image)
     assert len(detect_faces(image, nms_threshold=1.0)) > 22
 
 

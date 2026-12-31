@@ -66,7 +66,7 @@ Right and left are the person's own. Boxes are not clipped to the image, so a fa
 |---|---|---|
 | `score_threshold` | `0.9` | Lower it to find more faces, at the cost of more false detections. The image above uses `0.1`. |
 | `nms_threshold` | `0.4` | Overlap above which two boxes count as the same face. |
-| `top_scores` | `10000` | Maximum number of detections to consider. |
+| `top_scores` | `10000` | Maximum number of detections to consider. `0` means no limit. |
 
 See the [documentation](https://ddfabbro.com/tiny-retinaface/) for the full API.
 
