@@ -8,11 +8,11 @@ version = "0.1.0"
 dependencies = ["numpy", "opencv-python", "onnxruntime"]
 requires-python = ">=3.9"
 authors = [ {name = "Davi A D Fabbro", email = "fabda01@gmail.com"}]
-description = "A fast and simplified implementation of biubug6/Pytorch_Retinaface inference module"
+description = "Lightweight RetinaFace face detection and facial landmarks in Python with ONNX Runtime, no PyTorch required"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-keywords = ["face-detection", "retinaface"]
+keywords = ["face-detection", "retinaface", "face-detector", "face-landmarks", "facial-landmarks", "face-alignment", "computer-vision", "deep-learning", "object-detection", "onnx", "onnxruntime", "opencv", "widerface", "lightweight", "inference"]
 classifiers = ["Programming Language :: Python :: 3"]
 
 [project.optional-dependencies]
