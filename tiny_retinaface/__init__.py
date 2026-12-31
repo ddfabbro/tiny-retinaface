@@ -63,7 +63,7 @@ def detect_faces(
         checked: `faces: list[Face] = detect_faces(image)`.
 
     Example:
-        >>> from retinaface import read_image, detect_faces
+        >>> from tiny_retinaface import read_image, detect_faces
         >>> image = read_image("images/test.jpg")
         >>> faces = detect_faces(image)
     """

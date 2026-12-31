@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from retinaface import read_image
-from retinaface.cli import main
+from tiny_retinaface import read_image
+from tiny_retinaface.cli import main
 
 IMAGE = str(Path(__file__).parent.parent / "images" / "test.jpg")
 

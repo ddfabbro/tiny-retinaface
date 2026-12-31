@@ -5,7 +5,7 @@ package also includes pretrained weights made by others.
 
 ## Pretrained weights
 
-`retinaface/weights.onnx` contains an unmodified copy of `retinaface_mv1_0.25.onnx`
+`tiny_retinaface/weights.onnx` contains an unmodified copy of `retinaface_mv1_0.25.onnx`
 from [yakhyo/retinaface-pytorch v0.0.1](https://github.com/yakhyo/retinaface-pytorch/releases/tag/v0.0.1).
 
 - **Model:** RetinaFace with a MobileNetV1 backbone (width multiplier 0.25)

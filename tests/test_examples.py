@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from retinaface import detect_faces, read_image
+from tiny_retinaface import detect_faces, read_image
 
 ROOT = Path(__file__).parent.parent
 IMAGE = ROOT / "images" / "test.jpg"

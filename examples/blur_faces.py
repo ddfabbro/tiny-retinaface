@@ -7,7 +7,7 @@ import sys
 
 import cv2
 
-from retinaface import detect_faces, read_image
+from tiny_retinaface import detect_faces, read_image
 
 image_path, output_path = sys.argv[1:]
 

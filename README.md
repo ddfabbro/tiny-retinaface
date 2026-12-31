@@ -20,12 +20,10 @@ Tiny RetinaFace finds faces and five facial landmarks (eyes, nose and mouth corn
 pip install tiny-retinaface
 ```
 
-> **Warning:** Don't install this in the same environment as [`retina-face`](https://pypi.org/project/retina-face/), which DeepFace uses. Both are imported as `retinaface`, so they overwrite each other's files.
-
 ## Usage
 
 ```python
-from retinaface import read_image, detect_faces, draw_faces
+from tiny_retinaface import read_image, detect_faces, draw_faces
 
 # Read image as RGB ndarray
 image = read_image("photo.jpg")

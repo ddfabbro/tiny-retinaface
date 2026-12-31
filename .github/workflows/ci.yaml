@@ -73,7 +73,7 @@ jobs:
         run: uv sync --locked --extra dev
 
       - name: Run tests
-        run: uv run --no-sync pytest tests/ --cov=retinaface --cov-report term-missing --cov-fail-under=100
+        run: uv run --no-sync pytest tests/ --cov=tiny_retinaface --cov-report term-missing --cov-fail-under=100
 
   test-old-opencv:
     runs-on: ubuntu-26.04
@@ -121,6 +121,6 @@ jobs:
         run: |
           headless/bin/python -c "
           import sys
-          from retinaface import detect_faces, read_image
+          from tiny_retinaface import detect_faces, read_image
           assert len(detect_faces(read_image(sys.argv[1]))) == 22
           " "$GITHUB_WORKSPACE/images/test.jpg"

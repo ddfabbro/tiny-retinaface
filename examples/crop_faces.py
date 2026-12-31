@@ -8,7 +8,7 @@ from pathlib import Path
 
 import cv2
 
-from retinaface import detect_faces, read_image
+from tiny_retinaface import detect_faces, read_image
 
 image_path, output_dir = sys.argv[1:]
 output_dir = Path(output_dir)

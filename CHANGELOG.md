@@ -10,19 +10,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Type hints, which type checkers now pick up from the installed package.
-- `Face` and `Point` can be imported from `retinaface`.
-- `retinaface.__version__`.
+- `Face` and `Point` can be imported from the package.
+- `tiny_retinaface.__version__`.
 - `tiny-retinaface` command, which detects faces in image files and URLs and
   prints them as JSON.
 - Examples for cropping faces, blurring faces and using a webcam.
 
 ### Changed
 
+- **Breaking:** the package is now imported as `tiny_retinaface` instead of
+  `retinaface`, so it can be installed alongside `retina-face` (used by
+  DeepFace). Replace `from retinaface import ...` with
+  `from tiny_retinaface import ...`. The PyPI name is still `tiny-retinaface`.
+  When upgrading an environment that also has `retina-face`, reinstall
+  `retina-face` afterwards to restore the files 0.1.0 overwrote.
 - `detect_faces` raises a `TypeError` for unknown options, such as a misspelled
   `score_threshold`, instead of ignoring them.
 - The package includes `THIRD_PARTY_NOTICES.md`, which documents the origin of the
   bundled weights and the non-commercial terms of their training data.
-- The weights ship as `retinaface/weights.onnx` instead of a Python module, so
+- The weights ship as `tiny_retinaface/weights.onnx` instead of a Python module, so
   `retinaface.weights` no longer exists.
 
 ### Removed
@@ -31,7 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `from retinaface import *` no longer raises a `TypeError`.
+- Wildcard imports (`import *`) no longer raise a `TypeError`.
 - Importing the package no longer fails with OpenCV 4.10 and older.
 - `draw_faces` raises an error when it can't save the image, instead of ignoring
   it, and supports non-ASCII paths on Windows.

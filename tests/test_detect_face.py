@@ -5,8 +5,15 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-import retinaface
-from retinaface import Face, Point, detect_faces, draw_faces, read_image, read_image_url
+import tiny_retinaface
+from tiny_retinaface import (
+    Face,
+    Point,
+    detect_faces,
+    draw_faces,
+    read_image,
+    read_image_url,
+)
 
 
 @pytest.fixture
@@ -84,7 +91,7 @@ def test_result_types(test_image_path):
 
 
 def test_version():
-    assert retinaface.__version__ == version("tiny-retinaface")
+    assert tiny_retinaface.__version__ == version("tiny-retinaface")
 
 
 def test_unknown_option(test_image_path):

@@ -35,7 +35,7 @@ CI runs these on every pull request:
 ```
 uv run --extra dev ruff format --check .
 uv run --extra dev ruff check .
-uv run --extra dev pytest tests/ --cov=retinaface --cov-report term-missing --cov-fail-under=100
+uv run --extra dev pytest tests/ --cov=tiny_retinaface --cov-report term-missing --cov-fail-under=100
 ```
 
 Run `uv run --extra dev ruff format .` to fix formatting. The tests also run on
@@ -60,7 +60,7 @@ versions published in the last 14 days. After changing dependencies in
 For maintainers:
 
 1. In a pull request, update `version` in `pyproject.toml` and `__version__` in
-   `retinaface/__init__.py`, run `uv lock`, and move the `Unreleased` entries in
+   `tiny_retinaface/__init__.py`, run `uv lock`, and move the `Unreleased` entries in
    `CHANGELOG.md` under the new version and date.
 2. After merging, tag that commit on `master` with the version, for example
    `0.2.0`, and push the tag. The release workflow publishes the package to

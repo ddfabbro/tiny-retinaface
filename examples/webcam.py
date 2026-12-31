@@ -7,7 +7,7 @@ Usage: python examples/webcam.py
 
 import cv2
 
-from retinaface import detect_faces, draw_faces
+from tiny_retinaface import detect_faces, draw_faces
 
 camera = cv2.VideoCapture(0)
 
