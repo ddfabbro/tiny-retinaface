@@ -75,6 +75,10 @@ year = {2020}
 }
 ```
 
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](https://github.com/ddfabbro/tiny-retinaface/blob/master/CONTRIBUTING.md) to get started.
+
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
