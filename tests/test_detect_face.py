@@ -132,9 +132,10 @@ def test_box_out_of_frame():
     boxes, scores, landmarks = (np.zeros((1, 42, n), np.float32) for n in (4, 2, 10))
     scores[0, 1, 1] = 0.95
 
-    [[face]] = postprocess(
+    [face] = postprocess(
         [boxes, scores, landmarks],
-        *(1, 3, 32, 32),
+        width=32,
+        height=32,
         score_threshold=0.9,
         top_scores=10,
         nms_threshold=0.4,
@@ -152,49 +153,8 @@ def test_detect_face_grayscale(test_image_path):
     assert len(faces) == 17
 
 
-@pytest.mark.parametrize("batch_size", [1, 2, 4, 8])
-def test_detect_face_color_batch(test_image_path, batch_size):
-    image = read_image(test_image_path)
-    input_batch = np.stack([image] * batch_size, axis=0)
-
-    output_batch = detect_faces(input_batch)
-
-    assert len(output_batch) == batch_size
-
-    for faces in output_batch:
-        assert len(faces) == 22
-
-
-@pytest.mark.parametrize("batch_size", [1, 2, 4, 8])
-def test_detect_face_grayscale_batch(test_image_path, batch_size):
-    image = read_image(test_image_path, color_mode="GRAYSCALE")
-    input_batch = np.stack([image] * batch_size, axis=0)
-
-    output_batch = detect_faces(input_batch)
-
-    assert len(output_batch) == batch_size
-
-    for faces in output_batch:
-        assert len(faces) == 17
-
-
-@pytest.mark.parametrize("color_mode", ["COLOR", "GRAYSCALE"])
-def test_detect_face_batch_order(test_image_path, color_mode):
-    image = read_image(test_image_path, color_mode=color_mode)
-    images = [image, image[:, ::-1], np.zeros_like(image)]
-
-    output_batch = detect_faces(np.stack(images))
-
-    assert len(output_batch) == len(images)
-    assert output_batch[2] == []
-
-    # Each image gets the same faces as when it is processed alone
-    for faces, single_image in zip(output_batch, images, strict=True):
-        expected_faces = detect_faces(single_image)
-        assert len(faces) == len(expected_faces)
-
-        for expected in expected_faces:
-            assert_same_face(closest_face(faces, expected), expected)
+def test_detect_face_blank():
+    assert detect_faces(np.zeros((320, 240, 3), np.uint8)) == []
 
 
 def test_read_image_channel_order(tmp_path):
@@ -343,15 +303,11 @@ def test_draw_faces_too_large(tmp_path):
         ("test.jpg", TypeError),  # Image path
         (np.zeros(230400), ValueError),  # Flat image
         (np.zeros((320, 240, 1)), ValueError),  # Invalid number of channels
-        (np.zeros((320, 240, 2)), ValueError),  # Grayscale alpha batch
-        (np.zeros((320, 240, 4)), ValueError),  # RGBA batch
-        (np.zeros((1, 320, 240, 1)), ValueError),  # Invalid number of channels
-        (np.zeros((1, 320, 240, 2)), ValueError),  # Grayscale alpha batch
-        (np.zeros((1, 320, 240, 4)), ValueError),  # RGBA batch
-        (np.zeros((1, 320, 240, 5)), ValueError),  # Invalid number of channels
-        (np.zeros((1, 1, 320, 240, 3)), ValueError),  # Unsupported array
+        (np.zeros((320, 240, 2)), ValueError),  # Grayscale alpha image
+        (np.zeros((320, 240, 4)), ValueError),  # RGBA image
+        (np.zeros((3, 320, 240)), ValueError),  # Channels first
+        (np.zeros((1, 320, 240, 3)), ValueError),  # Batch
         (np.zeros((0, 0, 3)), ValueError),  # Empty image
-        (np.zeros((0, 320, 240, 3)), ValueError),  # Empty batch
     ],
 )
 def test_invalid_inputs(image, exception):

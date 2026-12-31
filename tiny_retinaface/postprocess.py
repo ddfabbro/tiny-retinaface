@@ -15,7 +15,7 @@ V_S = 0.2
 
 @lru_cache(maxsize=len(ANCHOR_STRIDES))
 def generate_anchors(
-    stride: int, sizes: tuple[int, ...], width: int, height: int, batch_size: int
+    stride: int, sizes: tuple[int, ...], width: int, height: int
 ) -> np.ndarray:
     nx = math.ceil(width / stride)
     ny = math.ceil(height / stride)
@@ -24,8 +24,7 @@ def generate_anchors(
     xy = np.column_stack((xx.ravel(), yy.ravel()))
     xy = (xy + 0.5) * stride / [width, height]
     wh = np.array(sizes)[:, np.newaxis] / [width, height]
-    anchors = np.hstack((np.repeat(xy, ns, axis=0), np.tile(wh, (nx * ny, 1))))
-    return np.repeat(anchors[np.newaxis, ...], batch_size, axis=0)
+    return np.hstack((np.repeat(xy, ns, axis=0), np.tile(wh, (nx * ny, 1))))
 
 
 def rebuild_boxes(boxes: np.ndarray, anchors: np.ndarray) -> np.ndarray:
@@ -74,31 +73,33 @@ def filter_results(
 
 def postprocess(
     outputs: Sequence[np.ndarray],
-    batch_size: int,
-    _: int,
-    height: int,
     width: int,
+    height: int,
     *,
     score_threshold: float,
     top_scores: int,
     nms_threshold: float,
-) -> list[list[Face]]:
-    boxes, scores, pts = outputs
+) -> list[Face]:
+    boxes, scores, pts = (output[0] for output in outputs)
 
     start = 0
     for stride, sizes in zip(ANCHOR_STRIDES, ANCHOR_SIZES, strict=True):
-        anchors = generate_anchors(stride, sizes, width, height, batch_size)
-        end = start + anchors.shape[1]
-        boxes[:, start:end, :] = rebuild_boxes(boxes[:, start:end, :], anchors)
-        pts[:, start:end, :] = rebuild_pts(pts[:, start:end, :], anchors)
+        anchors = generate_anchors(stride, sizes, width, height)
+        end = start + len(anchors)
+        boxes[start:end] = rebuild_boxes(boxes[start:end], anchors)
+        pts[start:end] = rebuild_pts(pts[start:end], anchors)
         start = end
 
     boxes *= [width, height] * 2
     pts *= [width, height] * 5
 
-    results = []
-    for batch in zip(boxes, scores, pts, strict=True):
-        batch = filter_results(*batch, score_threshold, top_scores, nms_threshold)
-        results.append([create_face(b, s, p) for b, s, p in zip(*batch, strict=True)])
+    boxes, scores, pts = filter_results(
+        boxes,
+        scores,
+        pts,
+        score_threshold,
+        top_scores,
+        nms_threshold,
+    )
 
-    return results
+    return [create_face(*face) for face in zip(boxes, scores, pts, strict=True)]
