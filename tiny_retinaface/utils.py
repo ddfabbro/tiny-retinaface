@@ -89,7 +89,7 @@ def read_image_url(
         OSError: If the download fails or times out.
         ValueError: If `url` is not valid or `color_mode` is not supported.
     """
-    with urlopen(url, timeout=timeout) as response:
+    with urlopen(url, timeout=timeout) as response:  # noqa: S310
         data = response.read()
 
     return decode_image(data, color_mode)

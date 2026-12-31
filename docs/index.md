@@ -12,6 +12,8 @@ Tiny RetinaFace finds faces and five facial landmarks (eyes, nose and mouth corn
 pip install tiny-retinaface
 ```
 
+Needs Python 3.11 or newer.
+
 ## Usage
 
 ```python
