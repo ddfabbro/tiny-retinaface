@@ -60,4 +60,4 @@ For maintainers:
    date.
 2. After merging, tag that commit on `master` with the version, for example
    `0.2.0`, and push the tag. The release workflow publishes the package to
-   PyPI and GitHub.
+   PyPI and GitHub, and stops if the tag and the version differ.
