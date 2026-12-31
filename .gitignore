@@ -10,6 +10,7 @@ dist/
 .coverage
 
 # Environments
+.venv/
 venv/
 
 # VS Code project settings

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools >= 77.0.3"]
+requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -16,10 +16,15 @@ keywords = ["face-detection", "retinaface", "face-detector", "face-landmarks", "
 classifiers = ["Programming Language :: Python :: 3"]
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-cov", "ruff==0.17.8"]
+dev = ["pre-commit==4.7.0", "pytest==9.2.0", "pytest-cov==7.1.0", "ruff==0.17.7", "uv==0.13.15"]
 
 [project.urls]
 Homepage = "https://github.com/ddfabbro/tiny-retinaface"
 
 [tool.setuptools]
 packages = ["retinaface"]
+
+[tool.uv]
+# Ignore releases newer than this, in case a compromised one is published.
+# Keep in sync with the cooldown in .github/dependabot.yml.
+exclude-newer = "14 days"
