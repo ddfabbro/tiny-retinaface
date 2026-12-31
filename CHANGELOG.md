@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `from retinaface import *` no longer raises a `TypeError`.
+- Importing the package no longer fails with OpenCV 4.10 and older.
 - `draw_faces` raises an error when it can't save the image, instead of ignoring
   it, and supports non-ASCII paths on Windows.
 

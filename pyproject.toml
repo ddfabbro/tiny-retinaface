@@ -13,7 +13,23 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 keywords = ["face-detection", "retinaface", "face-detector", "face-landmarks", "facial-landmarks", "face-alignment", "computer-vision", "deep-learning", "object-detection", "onnx", "onnxruntime", "opencv", "widerface", "lightweight", "inference"]
-classifiers = ["Programming Language :: Python :: 3", "Typing :: Typed"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Typing :: Typed",
+]
 
 [project.optional-dependencies]
 dev = ["pre-commit==4.7.0", "pytest==9.2.0", "pytest-cov==7.1.0", "ruff==0.17.7", "uv==0.13.17"]
@@ -23,6 +39,8 @@ tiny-retinaface = "retinaface.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/ddfabbro/tiny-retinaface"
+Changelog = "https://github.com/ddfabbro/tiny-retinaface/blob/master/CHANGELOG.md"
+Issues = "https://github.com/ddfabbro/tiny-retinaface/issues"
 
 [tool.setuptools]
 packages = ["retinaface"]
