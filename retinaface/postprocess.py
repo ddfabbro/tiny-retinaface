@@ -41,11 +41,7 @@ def rebuild_pts(pts, anchors):
     return pts
 
 
-def filter_results(boxes, scores, pts, **kwargs):
-    score_threshold = kwargs.get("score_threshold", 0.9)
-    top_scores = kwargs.get("top_scores", 10000)
-    nms_threshold = kwargs.get("nms_threshold", 0.4)
-
+def filter_results(boxes, scores, pts, score_threshold, top_scores, nms_threshold):
     scores = scores[:, 1]
 
     indices = np.where(scores > score_threshold)
@@ -60,7 +56,9 @@ def filter_results(boxes, scores, pts, **kwargs):
     return boxes, scores, pts
 
 
-def postprocess(outputs, batch_size, _, height, width, **kwargs):
+def postprocess(
+    outputs, batch_size, _, height, width, score_threshold, top_scores, nms_threshold
+):
     boxes, scores, pts = outputs
 
     start = 0
@@ -76,7 +74,7 @@ def postprocess(outputs, batch_size, _, height, width, **kwargs):
 
     results = []
     for batch in zip(boxes, scores, pts):
-        batch = filter_results(*batch, **kwargs)
+        batch = filter_results(*batch, score_threshold, top_scores, nms_threshold)
         results.append([create_face(b, s, p) for b, s, p in zip(*batch)])
 
     return results

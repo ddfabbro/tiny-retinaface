@@ -20,6 +20,14 @@ jobs:
           version-file: uv.lock
           enable-cache: false
 
+      - name: Check that the tag matches the package version
+        run: |
+          version=$(uv version --short)
+          if [ "$GITHUB_REF_NAME" != "$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in pyproject.toml"
+            exit 1
+          fi
+
       - name: Build package
         run: uv build
 

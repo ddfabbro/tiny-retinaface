@@ -1,15 +1,27 @@
+from typing import Any
+
+import numpy as np
 import onnxruntime as ort
 
 from .checks import check_inputs, is_inputs_color_batch, is_inputs_grayscale_batch
 from .postprocess import postprocess
 from .preprocess import preprocess
+from .types import Face, Point
 from .utils import draw_faces, read_image, read_image_url
 from .weights import WEIGHTS
+
+__version__ = "0.1.0"
 
 ONNX_SESSION = None
 
 
-def detect_faces(inputs, **kwargs):
+def detect_faces(
+    inputs: np.ndarray,
+    *,
+    score_threshold: float = 0.9,
+    top_scores: int = 10000,
+    nms_threshold: float = 0.4,
+) -> list[Any]:
     """
     Detect faces in an image or batch of images.
 
@@ -23,10 +35,9 @@ def detect_faces(inputs, **kwargs):
             - RGB image: `(H, W, 3)`
             - Batch of grayscale images: `(N, H, W)`
             - Batch of RGB images: `(N, H, W, 3)`
-        **kwargs: Additional configuration options.
-            - score_threshold (float, default=0.9): Confidence score threshold.
-            - top_scores (int, default=10000): Maximum number of top scores to consider.
-            - nms_threshold (float, default=0.4): Non-maximum suppression threshold.
+        score_threshold (float, default=0.9): Confidence score threshold.
+        top_scores (int, default=10000): Maximum number of top scores to consider.
+        nms_threshold (float, default=0.4): Non-maximum suppression threshold.
 
     Returns:
         list[Face] or list[list[Face]]: Detected faces.
@@ -46,6 +57,10 @@ def detect_faces(inputs, **kwargs):
             - x (int): X-coordinate of the landmark.
             - y (int): Y-coordinate of the landmark.
 
+        The return type depends on the shape of `inputs`, which type checkers can't
+        see, so it is annotated as `list[Any]`. Annotate the result to have it
+        checked: `faces: list[Face] = detect_faces(image)`.
+
     Example:
         >>> from retinaface import read_image, detect_faces
         >>> image = read_image("images/test.jpg")
@@ -61,7 +76,13 @@ def detect_faces(inputs, **kwargs):
         ONNX_SESSION = ort.InferenceSession(WEIGHTS)
 
     outputs = ONNX_SESSION.run(None, {"input": processed_inputs})
-    results = postprocess(outputs, *processed_inputs.shape, **kwargs)
+    results = postprocess(
+        outputs,
+        *processed_inputs.shape,
+        score_threshold=score_threshold,
+        top_scores=top_scores,
+        nms_threshold=nms_threshold,
+    )
 
     if not is_inputs_grayscale_batch(inputs) and not is_inputs_color_batch(inputs):
         results = results[0]
@@ -70,6 +91,8 @@ def detect_faces(inputs, **kwargs):
 
 
 __all__ = [
+    "Face",
+    "Point",
     "detect_faces",
     "draw_faces",
     "read_image",
