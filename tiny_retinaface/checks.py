@@ -1,23 +1,23 @@
 import numpy as np
 
 
-def is_inputs_grayscale(inputs):
+def is_inputs_grayscale(inputs: np.ndarray) -> bool:
     return inputs.ndim == 2
 
 
-def is_inputs_color(inputs):
+def is_inputs_color(inputs: np.ndarray) -> bool:
     return inputs.ndim == 3 and inputs.shape[-1] == 3
 
 
-def is_inputs_grayscale_batch(inputs):
+def is_inputs_grayscale_batch(inputs: np.ndarray) -> bool:
     return inputs.ndim == 3 and inputs.shape[-1] not in (1, 2, 3, 4)
 
 
-def is_inputs_color_batch(inputs):
+def is_inputs_color_batch(inputs: np.ndarray) -> bool:
     return inputs.ndim == 4 and inputs.shape[-1] == 3
 
 
-def check_inputs(inputs):
+def check_inputs(inputs: np.ndarray) -> None:
     if not isinstance(inputs, np.ndarray):
         raise TypeError("Inputs must be an ndarray")
 

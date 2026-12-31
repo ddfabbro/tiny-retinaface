@@ -1,14 +1,15 @@
 import argparse
 import json
 import sys
+from collections.abc import Sequence
 from dataclasses import asdict
 
 import cv2
 
-from . import detect_faces, draw_faces, read_image, read_image_url
+from . import Face, detect_faces, draw_faces, read_image, read_image_url
 
 
-def parse_args(argv):
+def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         prog="tiny-retinaface",
         description="Detect faces in images. Prints one line of JSON per image.",
@@ -41,7 +42,7 @@ def parse_args(argv):
     return args
 
 
-def process_image(source, args):
+def process_image(source: str, args: argparse.Namespace) -> list[Face]:
     is_url = source.startswith(("http://", "https://"))
     image = read_image_url(source) if is_url else read_image(source)
 
@@ -60,7 +61,7 @@ def process_image(source, args):
     return faces
 
 
-def main(argv=None):
+def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
     exit_code = 0
 

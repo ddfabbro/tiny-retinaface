@@ -29,6 +29,9 @@ jobs:
       - name: Lint check
         run: uv run --no-sync ruff check .
 
+      - name: Type check
+        run: uv run --no-sync mypy
+
   test-os:
     runs-on: ${{ matrix.os }}
 

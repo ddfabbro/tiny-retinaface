@@ -98,7 +98,7 @@ def test_unknown_option(test_image_path):
     image = read_image(test_image_path)
 
     with pytest.raises(TypeError, match="score_treshold"):
-        detect_faces(image, score_treshold=0.1)
+        detect_faces(image, score_treshold=0.1)  # type: ignore[call-arg]
 
 
 def test_draw_faces(test_image_path):

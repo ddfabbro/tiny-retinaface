@@ -1,10 +1,11 @@
 import math
+from collections.abc import Sequence
 from functools import lru_cache
 
 import cv2
 import numpy as np
 
-from .types import create_face
+from .types import Face, create_face
 
 ANCHOR_STRIDES = [8, 16, 32]
 ANCHOR_SIZES = [(16, 32), (64, 128), (256, 512)]
@@ -13,7 +14,9 @@ V_S = 0.2
 
 
 @lru_cache(maxsize=len(ANCHOR_STRIDES))
-def generate_anchors(stride, sizes, width, height, batch_size):
+def generate_anchors(
+    stride: int, sizes: tuple[int, ...], width: int, height: int, batch_size: int
+) -> np.ndarray:
     nx = math.ceil(width / stride)
     ny = math.ceil(height / stride)
     ns = len(sizes)
@@ -25,14 +28,14 @@ def generate_anchors(stride, sizes, width, height, batch_size):
     return np.repeat(anchors[np.newaxis, ...], batch_size, axis=0)
 
 
-def rebuild_boxes(boxes, anchors):
+def rebuild_boxes(boxes: np.ndarray, anchors: np.ndarray) -> np.ndarray:
     boxes[..., :2] = anchors[..., :2] + anchors[..., 2:] * boxes[..., :2] * V_C
     boxes[..., 2:] = anchors[..., 2:] * np.exp(boxes[..., 2:] * V_S)
     boxes[..., :2] -= boxes[..., 2:] / 2
     return boxes
 
 
-def rebuild_pts(pts, anchors):
+def rebuild_pts(pts: np.ndarray, anchors: np.ndarray) -> np.ndarray:
     pts[..., :2] = anchors[..., :2] + anchors[..., 2:] * pts[..., :2] * V_C
     pts[..., 2:4] = anchors[..., :2] + anchors[..., 2:] * pts[..., 2:4] * V_C
     pts[..., 4:6] = anchors[..., :2] + anchors[..., 2:] * pts[..., 4:6] * V_C
@@ -41,24 +44,45 @@ def rebuild_pts(pts, anchors):
     return pts
 
 
-def filter_results(boxes, scores, pts, score_threshold, top_scores, nms_threshold):
+def filter_results(
+    boxes: np.ndarray,
+    scores: np.ndarray,
+    pts: np.ndarray,
+    score_threshold: float,
+    top_scores: int,
+    nms_threshold: float,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     scores = scores[:, 1]
 
-    indices = np.where(scores > score_threshold)
-    boxes, scores, pts = boxes[indices], scores[indices], pts[indices]
+    mask = scores > score_threshold
+    boxes, scores, pts = boxes[mask], scores[mask], pts[mask]
 
-    indices = scores.argsort()[::-1][:top_scores]
-    boxes, scores, pts = boxes[indices], scores[indices], pts[indices]
+    order = scores.argsort()[::-1][:top_scores]
+    boxes, scores, pts = boxes[order], scores[order], pts[order]
 
-    indices = cv2.dnn.NMSBoxes(boxes, scores, score_threshold, nms_threshold)
+    # OpenCV accepts arrays here, but its type hints only allow sequences
+    indices = cv2.dnn.NMSBoxes(
+        boxes,  # type: ignore[arg-type]
+        scores,  # type: ignore[arg-type]
+        score_threshold,
+        nms_threshold,
+    )
     boxes, scores, pts = boxes[indices], scores[indices], pts[indices]
 
     return boxes, scores, pts
 
 
 def postprocess(
-    outputs, batch_size, _, height, width, score_threshold, top_scores, nms_threshold
-):
+    outputs: Sequence[np.ndarray],
+    batch_size: int,
+    _: int,
+    height: int,
+    width: int,
+    *,
+    score_threshold: float,
+    top_scores: int,
+    nms_threshold: float,
+) -> list[list[Face]]:
     boxes, scores, pts = outputs
 
     start = 0

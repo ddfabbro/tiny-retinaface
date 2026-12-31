@@ -5,7 +5,7 @@ from .checks import is_inputs_color, is_inputs_grayscale, is_inputs_grayscale_ba
 MEAN = np.array([104, 117, 127], dtype=np.int16)
 
 
-def preprocess(inputs):
+def preprocess(inputs: np.ndarray) -> np.ndarray:
     # Grayscale -> color
     if is_inputs_grayscale(inputs) or is_inputs_grayscale_batch(inputs):
         inputs = np.stack([inputs] * 3, axis=-1)

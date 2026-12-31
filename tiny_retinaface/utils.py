@@ -30,9 +30,8 @@ LANDMARKS_COLORS = [
 ]
 
 
-def decode_image(image, color_mode):
-    image = np.frombuffer(image, np.uint8)
-    image = cv2.imdecode(image, COLOR_MODES[color_mode])
+def decode_image(data: bytes, color_mode: ColorMode) -> np.ndarray | None:
+    image = cv2.imdecode(np.frombuffer(data, np.uint8), COLOR_MODES[color_mode])
 
     # BGR -> RGB (cv2.IMREAD_COLOR_RGB requires OpenCV 4.11)
     if color_mode == "COLOR" and image is not None:
@@ -47,24 +46,22 @@ def read_image(
     path: str | os.PathLike[str], color_mode: ColorMode = "COLOR"
 ) -> np.ndarray | Any:
     with open(path, "rb") as f:
-        image = f.read()
+        data = f.read()
 
-    image = decode_image(image, color_mode)
-
-    return image
+    return decode_image(data, color_mode)
 
 
 def read_image_url(url: str, color_mode: ColorMode = "COLOR") -> np.ndarray | Any:
     with urlopen(url) as response:
-        image = response.read()
+        data = response.read()
 
-    image = decode_image(image, color_mode)
-
-    return image
+    return decode_image(data, color_mode)
 
 
 def draw_faces(
-    image: np.ndarray, faces: Iterable[Face], filename: str | None = None
+    image: np.ndarray,
+    faces: Iterable[Face],
+    filename: str | os.PathLike[str] | None = None,
 ) -> np.ndarray:
     image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
 
@@ -89,6 +86,6 @@ def draw_faces(
         # Unlike cv2.imwrite, this supports non-ASCII paths on Windows and raises an
         # error if the file can't be written
         _, data = cv2.imencode(Path(filename).suffix, image)
-        Path(filename).write_bytes(data)
+        Path(filename).write_bytes(data.tobytes())
 
     return cv2.cvtColor(image, cv2.COLOR_RGB2BGR)

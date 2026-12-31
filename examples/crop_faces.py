@@ -10,8 +10,8 @@ import cv2
 
 from tiny_retinaface import detect_faces, read_image
 
-image_path, output_dir = sys.argv[1:]
-output_dir = Path(output_dir)
+image_path, output_path = sys.argv[1:]
+output_dir = Path(output_path)
 output_dir.mkdir(parents=True, exist_ok=True)
 
 image = read_image(image_path)

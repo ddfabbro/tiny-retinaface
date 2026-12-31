@@ -22,7 +22,7 @@ uv sync --extra dev
 ```
 
 Optionally, install the [pre-commit](https://pre-commit.com) hooks to run ruff
-on every commit:
+and mypy on every commit:
 
 ```
 uv run --extra dev pre-commit install
@@ -35,6 +35,7 @@ CI runs these on every pull request:
 ```
 uv run --extra dev ruff format --check .
 uv run --extra dev ruff check .
+uv run --extra dev mypy
 uv run --extra dev pytest tests/ --cov=tiny_retinaface --cov-report term-missing --cov-fail-under=100
 ```
 
