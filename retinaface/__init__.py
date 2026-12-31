@@ -1,15 +1,27 @@
+from typing import Any
+
+import numpy as np
 import onnxruntime as ort
 
 from .checks import check_inputs, is_inputs_color_batch, is_inputs_grayscale_batch
 from .postprocess import postprocess
 from .preprocess import preprocess
+from .types import Face, Point
 from .utils import draw_faces, read_image, read_image_url
 from .weights import WEIGHTS
+
+__version__ = "0.1.0"
 
 ONNX_SESSION = None
 
 
-def detect_faces(inputs, *, score_threshold=0.9, top_scores=10000, nms_threshold=0.4):
+def detect_faces(
+    inputs: np.ndarray,
+    *,
+    score_threshold: float = 0.9,
+    top_scores: int = 10000,
+    nms_threshold: float = 0.4,
+) -> list[Any]:
     """
     Detect faces in an image or batch of images.
 
@@ -45,6 +57,10 @@ def detect_faces(inputs, *, score_threshold=0.9, top_scores=10000, nms_threshold
             - x (int): X-coordinate of the landmark.
             - y (int): Y-coordinate of the landmark.
 
+        The return type depends on the shape of `inputs`, which type checkers can't
+        see, so it is annotated as `list[Any]`. Annotate the result to have it
+        checked: `faces: list[Face] = detect_faces(image)`.
+
     Example:
         >>> from retinaface import read_image, detect_faces
         >>> image = read_image("images/test.jpg")
@@ -75,6 +91,8 @@ def detect_faces(inputs, *, score_threshold=0.9, top_scores=10000, nms_threshold
 
 
 __all__ = [
+    "Face",
+    "Point",
     "detect_faces",
     "draw_faces",
     "read_image",

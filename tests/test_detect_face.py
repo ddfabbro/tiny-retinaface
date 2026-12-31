@@ -1,10 +1,12 @@
 import os
+from importlib.metadata import version
 from pathlib import Path
 
 import numpy as np
 import pytest
 
-from retinaface import detect_faces, draw_faces, read_image, read_image_url
+import retinaface
+from retinaface import Face, Point, detect_faces, draw_faces, read_image, read_image_url
 
 
 @pytest.fixture
@@ -71,6 +73,17 @@ def test_detect_face_options(test_image_path):
     assert len(detect_faces(image, score_threshold=0.1)) == 42
     assert len(detect_faces(image, top_scores=1)) == 1
     assert len(detect_faces(image, nms_threshold=1.0)) > 22
+
+
+def test_result_types(test_image_path):
+    face = detect_faces(read_image(test_image_path))[0]
+
+    assert isinstance(face, Face)
+    assert all(isinstance(point, Point) for point in face.landmarks)
+
+
+def test_version():
+    assert retinaface.__version__ == version("tiny-retinaface")
 
 
 def test_unknown_option(test_image_path):

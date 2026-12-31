@@ -55,9 +55,9 @@ versions published in the last 14 days. After changing dependencies in
 
 For maintainers:
 
-1. In a pull request, update `version` in `pyproject.toml`, run `uv lock`, and
-   move the `Unreleased` entries in `CHANGELOG.md` under the new version and
-   date.
+1. In a pull request, update `version` in `pyproject.toml` and `__version__` in
+   `retinaface/__init__.py`, run `uv lock`, and move the `Unreleased` entries in
+   `CHANGELOG.md` under the new version and date.
 2. After merging, tag that commit on `master` with the version, for example
    `0.2.0`, and push the tag. The release workflow publishes the package to
    PyPI and GitHub, and stops if the tag and the version differ.

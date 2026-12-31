@@ -13,7 +13,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 keywords = ["face-detection", "retinaface", "face-detector", "face-landmarks", "facial-landmarks", "face-alignment", "computer-vision", "deep-learning", "object-detection", "onnx", "onnxruntime", "opencv", "widerface", "lightweight", "inference"]
-classifiers = ["Programming Language :: Python :: 3"]
+classifiers = ["Programming Language :: Python :: 3", "Typing :: Typed"]
 
 [project.optional-dependencies]
 dev = ["pre-commit==4.7.0", "pytest==9.2.0", "pytest-cov==7.1.0", "ruff==0.17.7", "uv==0.13.17"]
@@ -23,6 +23,9 @@ Homepage = "https://github.com/ddfabbro/tiny-retinaface"
 
 [tool.setuptools]
 packages = ["retinaface"]
+
+[tool.setuptools.package-data]
+retinaface = ["py.typed"]
 
 [tool.uv]
 # Ignore releases newer than this, in case a compromised one is published.
