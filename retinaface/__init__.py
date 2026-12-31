@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -8,10 +9,10 @@ from .postprocess import postprocess
 from .preprocess import preprocess
 from .types import Face, Point
 from .utils import draw_faces, read_image, read_image_url
-from .weights import WEIGHTS
 
 __version__ = "0.1.0"
 
+WEIGHTS_PATH = Path(__file__).with_name("weights.onnx")
 ONNX_SESSION = None
 
 
@@ -73,7 +74,7 @@ def detect_faces(
     processed_inputs = preprocess(inputs)
 
     if ONNX_SESSION is None:
-        ONNX_SESSION = ort.InferenceSession(WEIGHTS)
+        ONNX_SESSION = ort.InferenceSession(str(WEIGHTS_PATH))
 
     outputs = ONNX_SESSION.run(None, {"input": processed_inputs})
     results = postprocess(

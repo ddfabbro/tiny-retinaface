@@ -46,7 +46,7 @@ Issues = "https://github.com/ddfabbro/tiny-retinaface/issues"
 packages = ["retinaface"]
 
 [tool.setuptools.package-data]
-retinaface = ["py.typed"]
+retinaface = ["py.typed", "weights.onnx"]
 
 [tool.uv]
 # Ignore releases newer than this, in case a compromised one is published.

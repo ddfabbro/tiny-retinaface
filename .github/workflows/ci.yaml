@@ -94,3 +94,33 @@ jobs:
 
       - name: Run tests
         run: uv run --no-sync pytest tests/
+
+  test-headless-opencv:
+    runs-on: ubuntu-26.04
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version-file: uv.lock
+          python-version: "3.14"
+
+      - name: Build package
+        run: uv build --wheel
+
+      - name: Install package with headless OpenCV
+        run: |
+          uv venv "$RUNNER_TEMP/headless"
+          uv pip install --python "$RUNNER_TEMP/headless" numpy onnxruntime opencv-python-headless
+          uv pip install --python "$RUNNER_TEMP/headless" --no-deps dist/*.whl
+
+      # Runs outside the repository, to import the installed package
+      - name: Detect faces
+        working-directory: ${{ runner.temp }}
+        run: |
+          headless/bin/python -c "
+          import sys
+          from retinaface import detect_faces, read_image
+          assert len(detect_faces(read_image(sys.argv[1]))) == 22
+          " "$GITHUB_WORKSPACE/images/test.jpg"

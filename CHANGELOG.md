@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `score_threshold`, instead of ignoring them.
 - The package includes `THIRD_PARTY_NOTICES.md`, which documents the origin of the
   bundled weights and the non-commercial terms of their training data.
+- The weights ship as `retinaface/weights.onnx` instead of a Python module, so
+  `retinaface.weights` no longer exists.
 
 ### Removed
 
