@@ -21,4 +21,7 @@ for i, face in enumerate(detect_faces(image)):
     left, top = max(face.x, 0), max(face.y, 0)
     crop = image[top : face.y + face.height, left : face.x + face.width]
 
-    cv2.imwrite(str(output_dir / f"{i}.jpg"), cv2.cvtColor(crop, cv2.COLOR_RGB2BGR))
+    crop_path = str(output_dir / f"{i}.jpg")
+
+    if not cv2.imwrite(crop_path, cv2.cvtColor(crop, cv2.COLOR_RGB2BGR)):
+        sys.exit(f"Could not write {crop_path}")

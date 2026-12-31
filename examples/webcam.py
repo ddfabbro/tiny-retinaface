@@ -5,11 +5,16 @@ Needs opencv-python, because opencv-python-headless can't open windows.
 Usage: python examples/webcam.py
 """
 
+import sys
+
 import cv2
 
 from tiny_retinaface import detect_faces, draw_faces
 
 camera = cv2.VideoCapture(0)
+
+if not camera.isOpened():
+    sys.exit("Could not open the webcam")
 
 while True:
     success, frame = camera.read()

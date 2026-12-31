@@ -6,7 +6,7 @@ from dataclasses import asdict
 
 import cv2
 
-from . import Face, detect_faces, draw_faces, read_image, read_image_url
+from . import Face, __version__, detect_faces, draw_faces, read_image, read_image_url
 
 
 def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
@@ -34,6 +34,9 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
         metavar="FILE",
         help="save the image with its faces drawn to FILE (single image only)",
     )
+    parser.add_argument(
+        "--version", action="version", version=f"%(prog)s {__version__}"
+    )
     args = parser.parse_args(argv)
 
     if args.draw and len(args.images) > 1:
@@ -43,7 +46,7 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
 
 
 def process_image(source: str, args: argparse.Namespace) -> list[Face]:
-    is_url = source.startswith(("http://", "https://"))
+    is_url = source.lower().startswith(("http://", "https://"))
     image = read_image_url(source) if is_url else read_image(source)
 
     if image is None:

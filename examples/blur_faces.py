@@ -21,4 +21,5 @@ for face in detect_faces(image, score_threshold=0.5):
 
     region[:] = cv2.blur(region, (face.width // 2 + 1, face.height // 2 + 1))
 
-cv2.imwrite(output_path, cv2.cvtColor(image, cv2.COLOR_RGB2BGR))
+if not cv2.imwrite(output_path, cv2.cvtColor(image, cv2.COLOR_RGB2BGR)):
+    sys.exit(f"Could not write {output_path}")

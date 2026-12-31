@@ -1,5 +1,6 @@
 import os
 from collections.abc import Iterable
+from http.client import HTTPException, InvalidURL
 from pathlib import Path
 from typing import Any, Literal
 from urllib.request import urlopen
@@ -76,8 +77,12 @@ def read_image_url(
     """
     Download an image and read it.
 
+    Only use URLs you trust. Requests come from your machine and follow redirects,
+    so they can reach servers on your private network, and there is no limit on the
+    download size.
+
     Args:
-        url: URL of the image.
+        url: `http://` or `https://` URL of the image.
         color_mode: `"COLOR"` for RGB, or `"GRAYSCALE"`.
         timeout: Seconds to wait for the server before giving up.
 
@@ -89,8 +94,17 @@ def read_image_url(
         OSError: If the download fails or times out.
         ValueError: If `url` is not valid or `color_mode` is not supported.
     """
-    with urlopen(url, timeout=timeout) as response:  # noqa: S310
-        data = response.read()
+    # urlopen also supports other schemes, such as file://, which reads local files
+    if not url.lower().startswith(("http://", "https://")):
+        raise ValueError(f"url must start with http:// or https://: {url!r}")
+
+    try:
+        with urlopen(url, timeout=timeout) as response:  # noqa: S310
+            data = response.read()
+    except InvalidURL as error:
+        raise ValueError(f"Invalid URL: {error}") from error
+    except HTTPException as error:
+        raise OSError(f"Download failed: {error!r}") from error
 
     return decode_image(data, color_mode)
 
@@ -104,7 +118,7 @@ def draw_faces(
     Draw the box, score and landmarks of each face on a copy of an image.
 
     Args:
-        image: RGB image, `(H, W, 3)`.
+        image: RGB image, `(H, W, 3)`, with `uint8` values.
         faces: Faces to draw, from `detect_faces`.
         filename: Where to save the result, if anywhere. The extension sets the
             format.
@@ -113,7 +127,7 @@ def draw_faces(
         The RGB image with the faces drawn on it.
 
     Raises:
-        OSError: If the file can't be written.
+        OSError: If the image can't be saved.
         cv2.error: If the file extension is not a supported image format.
     """
     image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
@@ -131,14 +145,18 @@ def draw_faces(
         text_size = rel_size * TEXT_SCALING
         cv2.putText(image, text, org, TEXT_FONT, text_size, TEXT_COLOR)
 
-        for landmarks, color in zip(face.landmarks, LANDMARKS_COLORS, strict=False):
-            center = (landmarks.x, landmarks.y)
-            cv2.circle(image, center, rel_size, color, -1)
+        for landmark, color in zip(face.landmarks, LANDMARKS_COLORS, strict=False):
+            cv2.circle(image, (landmark.x, landmark.y), rel_size, color, -1)
 
     if filename:
         # Unlike cv2.imwrite, this supports non-ASCII paths on Windows and raises an
         # error if the file can't be written
-        _, data = cv2.imencode(Path(filename).suffix, image)
+        success, data = cv2.imencode(Path(filename).suffix, image)
+
+        # Some formats have a maximum size, for example
+        if not success:
+            raise OSError(f"Could not encode the image: {filename}")
+
         Path(filename).write_bytes(data.tobytes())
 
-    return cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
+    return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
