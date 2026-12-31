@@ -42,6 +42,17 @@ uv run --extra dev pytest tests/ --cov=tiny_retinaface --cov-report term-missing
 Run `uv run --extra dev ruff format .` to fix formatting. The tests also run on
 Windows, and on macOS after merging. They don't need an internet connection.
 
+## Documentation
+
+The [docs page](https://ddfabbro.com/tiny-retinaface/) is `docs/index.md`, and its
+API section comes from the docstrings. To preview it while you edit:
+
+```
+uv run --extra docs zensical serve
+```
+
+It is published when a pull request is merged.
+
 ## Dependencies
 
 Python packages and GitHub Actions are pinned, and Dependabot updates them once

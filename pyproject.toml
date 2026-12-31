@@ -33,12 +33,14 @@ classifiers = [
 
 [project.optional-dependencies]
 dev = ["mypy==2.5.0", "pre-commit==4.7.0", "pytest==9.2.0", "pytest-cov==7.1.0", "ruff==0.17.7", "uv==0.13.17"]
+docs = ["mkdocstrings-python==2.0.11", "zensical==0.1.6"]
 
 [project.scripts]
 tiny-retinaface = "tiny_retinaface.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/ddfabbro/tiny-retinaface"
+Documentation = "https://ddfabbro.com/tiny-retinaface/"
 Changelog = "https://github.com/ddfabbro/tiny-retinaface/blob/master/CHANGELOG.md"
 Issues = "https://github.com/ddfabbro/tiny-retinaface/issues"
 

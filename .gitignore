@@ -6,6 +6,9 @@ build/
 *.egg-info/
 dist/
 
+# Documentation
+site/
+
 # Unit test / coverage reports
 .coverage
 
