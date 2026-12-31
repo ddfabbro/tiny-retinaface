@@ -71,7 +71,7 @@ def detect_faces(inputs, **kwargs):
 
 __all__ = [
     "detect_faces",
+    "draw_faces",
     "read_image",
     "read_image_url",
-    "draw_faces",
 ]
