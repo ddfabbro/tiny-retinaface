@@ -86,7 +86,7 @@ def postprocess(
     boxes, scores, pts = outputs
 
     start = 0
-    for stride, sizes in zip(ANCHOR_STRIDES, ANCHOR_SIZES):
+    for stride, sizes in zip(ANCHOR_STRIDES, ANCHOR_SIZES, strict=True):
         anchors = generate_anchors(stride, sizes, width, height, batch_size)
         end = start + anchors.shape[1]
         boxes[:, start:end, :] = rebuild_boxes(boxes[:, start:end, :], anchors)
@@ -97,8 +97,8 @@ def postprocess(
     pts *= [width, height] * 5
 
     results = []
-    for batch in zip(boxes, scores, pts):
+    for batch in zip(boxes, scores, pts, strict=True):
         batch = filter_results(*batch, score_threshold, top_scores, nms_threshold)
-        results.append([create_face(b, s, p) for b, s, p in zip(*batch)])
+        results.append([create_face(b, s, p) for b, s, p in zip(*batch, strict=True)])
 
     return results

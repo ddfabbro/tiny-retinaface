@@ -45,10 +45,7 @@ def decode_image(data: bytes, color_mode: ColorMode) -> np.ndarray | None:
 def read_image(
     path: str | os.PathLike[str], color_mode: ColorMode = "COLOR"
 ) -> np.ndarray | Any:
-    with open(path, "rb") as f:
-        data = f.read()
-
-    return decode_image(data, color_mode)
+    return decode_image(Path(path).read_bytes(), color_mode)
 
 
 def read_image_url(url: str, color_mode: ColorMode = "COLOR") -> np.ndarray | Any:
@@ -78,7 +75,7 @@ def draw_faces(
         text_size = rel_size * TEXT_SCALING
         cv2.putText(image, text, org, TEXT_FONT, text_size, TEXT_COLOR)
 
-        for landmarks, color in zip(face.landmarks, LANDMARKS_COLORS):
+        for landmarks, color in zip(face.landmarks, LANDMARKS_COLORS, strict=False):
             center = (landmarks.x, landmarks.y)
             cv2.circle(image, center, rel_size, color, -1)
 

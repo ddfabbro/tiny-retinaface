@@ -169,7 +169,7 @@ def test_detect_face_batch_order(test_image_path, color_mode):
     assert output_batch[2] == []
 
     # Each image gets the same faces as when it is processed alone
-    for faces, single_image in zip(output_batch, images):
+    for faces, single_image in zip(output_batch, images, strict=True):
         expected_faces = detect_faces(single_image)
         assert len(faces) == len(expected_faces)
 
@@ -266,7 +266,7 @@ def test_draw_faces_file(test_image_path, tmp_path):
 
 
 @pytest.mark.parametrize(
-    "image, exception",
+    ("image", "exception"),
     [
         ("test.jpg", TypeError),  # Image path
         (np.zeros(230400), ValueError),  # Flat image

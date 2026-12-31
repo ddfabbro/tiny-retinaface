@@ -25,6 +25,4 @@ def preprocess(inputs: np.ndarray) -> np.ndarray:
     inputs = inputs.astype(np.float32)
 
     # NHWC -> NCHW
-    inputs = np.transpose(inputs, (0, 3, 1, 2))
-
-    return inputs
+    return np.transpose(inputs, (0, 3, 1, 2))
