@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "tiny-retinaface"
 version = "0.1.0"
 dependencies = ["numpy", "opencv-python", "onnxruntime"]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 authors = [ {name = "Davi A D Fabbro", email = "fabda01@gmail.com"}]
 description = "Lightweight RetinaFace face detection and facial landmarks in Python with ONNX Runtime, no PyTorch required"
 readme = "README.md"
@@ -16,7 +16,7 @@ keywords = ["face-detection", "retinaface", "face-detector", "face-landmarks", "
 classifiers = ["Programming Language :: Python :: 3"]
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-cov", "ruff"]
+dev = ["pytest", "pytest-cov", "ruff==0.17.8"]
 
 [project.urls]
 Homepage = "https://github.com/ddfabbro/tiny-retinaface"
