@@ -48,4 +48,4 @@ jobs:
         run: uv sync --locked --extra dev
 
       - name: Run tests
-        run: uv run --no-sync pytest tests/ --cov=retinaface --cov-report term-missing --cov-fail-under=100
+        run: uv run --no-sync pytest tests/ --cov=tiny_retinaface --cov-report term-missing --cov-fail-under=100

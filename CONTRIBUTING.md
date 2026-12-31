@@ -31,7 +31,7 @@ CI runs these on every pull request:
 ```
 uv run --extra dev ruff format --check .
 uv run --extra dev ruff check .
-uv run --extra dev pytest tests/ --cov=retinaface --cov-report term-missing --cov-fail-under=100
+uv run --extra dev pytest tests/ --cov=tiny_retinaface --cov-report term-missing --cov-fail-under=100
 ```
 
 Run `uv run --extra dev ruff format .` to fix formatting. The tests need an internet connection,

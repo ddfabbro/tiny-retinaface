@@ -7,13 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** the package is now imported as `tiny_retinaface` instead of
+  `retinaface`, so it can be installed alongside `retina-face` (used by
+  DeepFace). Replace `from retinaface import ...` with
+  `from tiny_retinaface import ...`. The PyPI name is still `tiny-retinaface`.
+  When upgrading an environment that also has `retina-face`, reinstall
+  `retina-face` afterwards to restore the files 0.1.0 overwrote.
+
 ### Removed
 
 - Support for Python 3.9 and 3.10.
 
 ### Fixed
 
-- `from retinaface import *` no longer raises a `TypeError`.
+- Wildcard imports (`import *`) no longer raise a `TypeError`.
 
 ## [0.1.0] - 2025-09-13
 

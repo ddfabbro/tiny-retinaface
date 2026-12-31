@@ -15,7 +15,7 @@ pip install tiny-retinaface
 ## Usage
 
 ```python
-from retinaface import read_image, detect_faces
+from tiny_retinaface import read_image, detect_faces
 
 # Read image as RGB ndarray
 image = read_image("images/test.jpg")
@@ -46,7 +46,7 @@ Face(
 ## Tiny RetinaFace Results on World Largest Selfie
 
 ```python
-from retinaface import read_image_url, detect_faces, draw_faces
+from tiny_retinaface import read_image_url, detect_faces, draw_faces
 
 url = "https://github.com/yakhyo/retinaface-pytorch/blob/main/assets/large_selfi.jpg?raw=true"
 

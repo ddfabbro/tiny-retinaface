@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from retinaface import detect_faces, draw_faces, read_image, read_image_url
+from tiny_retinaface import detect_faces, draw_faces, read_image, read_image_url
 
 
 @pytest.fixture

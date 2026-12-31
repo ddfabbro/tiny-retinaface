@@ -47,7 +47,7 @@ def detect_faces(inputs, **kwargs):
             - y (int): Y-coordinate of the landmark.
 
     Example:
-        >>> from retinaface import read_image, detect_faces
+        >>> from tiny_retinaface import read_image, detect_faces
         >>> image = read_image("images/test.jpg")
         >>> faces = detect_faces(image)
     """
