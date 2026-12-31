@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- Support for Python 3.9 and 3.10.
+
 ### Fixed
 
 - `from retinaface import *` no longer raises a `TypeError`.
