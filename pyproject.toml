@@ -16,7 +16,7 @@ keywords = ["face-detection", "retinaface", "face-detector", "face-landmarks", "
 classifiers = ["Programming Language :: Python :: 3"]
 
 [project.optional-dependencies]
-dev = ["pre-commit==4.7.0", "pytest==9.2.0", "pytest-cov==7.1.0", "ruff==0.17.7", "uv==0.13.15"]
+dev = ["pre-commit==4.7.0", "pytest==9.2.0", "pytest-cov==7.1.0", "ruff==0.17.7", "uv==0.13.17"]
 
 [project.urls]
 Homepage = "https://github.com/ddfabbro/tiny-retinaface"
