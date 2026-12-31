@@ -31,6 +31,13 @@ LANDMARKS_COLORS = [
 
 
 def decode_image(data: bytes, color_mode: ColorMode) -> np.ndarray | None:
+    if color_mode not in COLOR_MODES:
+        raise ValueError(f"color_mode must be one of {[*COLOR_MODES]}: {color_mode!r}")
+
+    # OpenCV raises an error for empty files, but returns None for other invalid ones
+    if not data:
+        return None
+
     image = cv2.imdecode(np.frombuffer(data, np.uint8), COLOR_MODES[color_mode])
 
     # BGR -> RGB (cv2.IMREAD_COLOR_RGB requires OpenCV 4.11)
@@ -45,11 +52,44 @@ def decode_image(data: bytes, color_mode: ColorMode) -> np.ndarray | None:
 def read_image(
     path: str | os.PathLike[str], color_mode: ColorMode = "COLOR"
 ) -> np.ndarray | Any:
+    """
+    Read an image file.
+
+    Args:
+        path: Path of the image.
+        color_mode: `"COLOR"` for RGB, or `"GRAYSCALE"`.
+
+    Returns:
+        The image, or `None` if the file is not a supported image. The shape is
+            `(H, W, 3)` for color and `(H, W)` for grayscale.
+
+    Raises:
+        OSError: If the file can't be read.
+        ValueError: If `color_mode` is not supported.
+    """
     return decode_image(Path(path).read_bytes(), color_mode)
 
 
-def read_image_url(url: str, color_mode: ColorMode = "COLOR") -> np.ndarray | Any:
-    with urlopen(url) as response:
+def read_image_url(
+    url: str, color_mode: ColorMode = "COLOR", timeout: float = 30
+) -> np.ndarray | Any:
+    """
+    Download an image and read it.
+
+    Args:
+        url: URL of the image.
+        color_mode: `"COLOR"` for RGB, or `"GRAYSCALE"`.
+        timeout: Seconds to wait for the server before giving up.
+
+    Returns:
+        The image, or `None` if the file is not a supported image. The shape is
+            `(H, W, 3)` for color and `(H, W)` for grayscale.
+
+    Raises:
+        OSError: If the download fails or times out.
+        ValueError: If `url` is not valid or `color_mode` is not supported.
+    """
+    with urlopen(url, timeout=timeout) as response:
         data = response.read()
 
     return decode_image(data, color_mode)
@@ -60,6 +100,22 @@ def draw_faces(
     faces: Iterable[Face],
     filename: str | os.PathLike[str] | None = None,
 ) -> np.ndarray:
+    """
+    Draw the box, score and landmarks of each face on a copy of an image.
+
+    Args:
+        image: RGB image, `(H, W, 3)`.
+        faces: Faces to draw, from `detect_faces`.
+        filename: Where to save the result, if anywhere. The extension sets the
+            format.
+
+    Returns:
+        The RGB image with the faces drawn on it.
+
+    Raises:
+        OSError: If the file can't be written.
+        cv2.error: If the file extension is not a supported image format.
+    """
     image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
 
     for face in faces:

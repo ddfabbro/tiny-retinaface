@@ -1,3 +1,4 @@
+import socket
 from importlib.metadata import version
 from pathlib import Path
 
@@ -217,6 +218,33 @@ def test_unknown_option(test_image_path):
         detect_faces(image, score_treshold=0.1)  # type: ignore[call-arg]
 
 
+def test_negative_top_scores(test_image_path):
+    with pytest.raises(ValueError, match="top_scores"):
+        detect_faces(read_image(test_image_path), top_scores=-1)
+
+
+def test_unknown_color_mode(test_image_path):
+    with pytest.raises(ValueError, match="color_mode"):
+        read_image(test_image_path, color_mode="color")  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize("content", [b"", b"not an image"])
+def test_read_invalid_image(tmp_path, content):
+    path = tmp_path / "invalid.jpg"
+    path.write_bytes(content)
+
+    assert read_image(path) is None
+
+
+def test_read_image_url_timeout():
+    # Accepts connections, but never answers
+    with socket.create_server(("127.0.0.1", 0)) as server:
+        url = f"http://127.0.0.1:{server.getsockname()[1]}/test.jpg"
+
+        with pytest.raises(TimeoutError):
+            read_image_url(url, timeout=0.1)
+
+
 def test_draw_faces():
     image = np.zeros((200, 200, 3), dtype=np.uint8)
     landmarks = [
@@ -278,6 +306,8 @@ def test_draw_faces_file(test_image_path, tmp_path):
         (np.zeros((1, 320, 240, 4)), ValueError),  # RGBA batch
         (np.zeros((1, 320, 240, 5)), ValueError),  # Invalid number of channels
         (np.zeros((1, 1, 320, 240, 3)), ValueError),  # Unsupported array
+        (np.zeros((0, 0, 3)), ValueError),  # Empty image
+        (np.zeros((0, 320, 240, 3)), ValueError),  # Empty batch
     ],
 )
 def test_invalid_inputs(image, exception):

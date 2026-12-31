@@ -35,6 +35,8 @@ faces = detect_faces(image)
 draw_faces(image, faces, filename="faces.jpg")
 ```
 
+You can also pass your own arrays, in RGB or grayscale, with pixel values from 0 to 255.
+
 Each face has a confidence score, a bounding box and five landmarks, in pixels:
 
 ```python
