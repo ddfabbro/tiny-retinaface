@@ -16,8 +16,9 @@ def test_image_path():
 
 
 @pytest.fixture
-def test_image_url():
-    return "https://raw.githubusercontent.com/biubug6/Pytorch_Retinaface/refs/heads/master/curve/test.jpg"
+def test_image_url(test_image_path):
+    # A file:// URL, so the tests don't need a network connection
+    return test_image_path.as_uri()
 
 
 def test_detect_face_color(test_image_path):

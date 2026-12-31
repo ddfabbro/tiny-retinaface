@@ -34,8 +34,8 @@ uv run --extra dev ruff check .
 uv run --extra dev pytest tests/ --cov=retinaface --cov-report term-missing --cov-fail-under=100
 ```
 
-Run `uv run --extra dev ruff format .` to fix formatting. The tests need an internet connection,
-because one of them downloads an image.
+Run `uv run --extra dev ruff format .` to fix formatting. The tests also run on
+Windows, and on macOS after merging. They don't need an internet connection.
 
 ## Dependencies
 
