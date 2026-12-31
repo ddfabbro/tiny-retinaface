@@ -1256,9 +1256,9 @@ docs = [
 requires-dist = [
     { name = "mkdocstrings-python", marker = "extra == 'docs'", specifier = "==2.0.11" },
     { name = "mypy", marker = "extra == 'dev'", specifier = "==2.5.0" },
-    { name = "numpy" },
-    { name = "onnxruntime" },
-    { name = "opencv-python" },
+    { name = "numpy", specifier = ">=1.24" },
+    { name = "onnxruntime", specifier = ">=1.15" },
+    { name = "opencv-python", specifier = ">=4.7" },
     { name = "pre-commit", marker = "extra == 'dev'", specifier = "==4.7.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = "==9.2.0" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = "==7.1.0" },

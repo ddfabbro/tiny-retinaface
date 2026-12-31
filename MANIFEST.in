@@ -1,0 +1,6 @@
+# Lets the tests run from the source distribution
+graft examples
+graft tests
+include images/test.jpg
+include CHANGELOG.md
+global-exclude *.py[cod]

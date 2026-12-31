@@ -30,6 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `score_threshold`, instead of ignoring them.
 - `detect_faces` raises a `ValueError` for empty images and negative `top_scores`,
   and `read_image` and `read_image_url` for an unknown `color_mode`.
+- The dependencies have minimum versions: NumPy 1.24, OpenCV 4.7 and ONNX Runtime
+  1.15.
 - `read_image` and `read_image_url` return `None` for empty files, as they do for
   other files that are not images, instead of raising an OpenCV error.
 - The package includes `THIRD_PARTY_NOTICES.md`, which documents the origin of the
