@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 
+import numpy as np
+
 
 @dataclass
 class Point:
@@ -17,7 +19,7 @@ class Face:
     landmarks: list[Point]
 
 
-def create_face(box, score, pts):
+def create_face(box: np.ndarray, score: float, pts: np.ndarray) -> Face:
     landmarks = [Point(int(x), int(y)) for x, y in pts.reshape(-1, 2)]
     x, y, width, height = [int(i) for i in box]
     return Face(float(score), x, y, width, height, landmarks)

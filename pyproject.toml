@@ -11,9 +11,9 @@ authors = [ {name = "Davi A D Fabbro", email = "fabda01@gmail.com"}]
 description = "Lightweight RetinaFace face detection and facial landmarks in Python with ONNX Runtime, no PyTorch required"
 readme = "README.md"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 keywords = ["face-detection", "retinaface", "face-detector", "face-landmarks", "facial-landmarks", "face-alignment", "computer-vision", "deep-learning", "object-detection", "onnx", "onnxruntime", "opencv", "widerface", "lightweight", "inference"]
-classifiers = ["Programming Language :: Python :: 3"]
+classifiers = ["Programming Language :: Python :: 3", "Typing :: Typed"]
 
 [project.optional-dependencies]
 dev = ["pre-commit==4.7.0", "pytest==9.2.0", "pytest-cov==7.1.0", "ruff==0.17.7", "uv==0.13.17"]
@@ -25,7 +25,7 @@ Homepage = "https://github.com/ddfabbro/tiny-retinaface"
 packages = ["retinaface"]
 
 [tool.setuptools.package-data]
-retinaface = ["weights.onnx"]
+retinaface = ["py.typed", "weights.onnx"]
 
 [tool.uv]
 # Ignore releases newer than this, in case a compromised one is published.
