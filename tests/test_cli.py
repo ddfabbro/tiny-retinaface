@@ -1,9 +1,10 @@
 import json
+from dataclasses import asdict
 from pathlib import Path
 
 import pytest
 
-from tiny_retinaface import read_image
+from tiny_retinaface import detect_faces, read_image
 from tiny_retinaface.cli import main
 
 IMAGE = str(Path(__file__).parent.parent / "images" / "test.jpg")
@@ -15,11 +16,13 @@ def test_multiple_images(capsys):
     lines = capsys.readouterr().out.splitlines()
     assert len(lines) == 2
 
+    faces = [asdict(face) for face in detect_faces(read_image(IMAGE))]
+
     for line in lines:
         result = json.loads(line)
         assert result["image"] == IMAGE
         assert len(result["faces"]) == 22
-        assert len(result["faces"][0]["landmarks"]) == 5
+        assert result["faces"] == faces
 
 
 def test_thresholds(capsys):

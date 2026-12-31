@@ -1,7 +1,7 @@
-import os
 from importlib.metadata import version
 from pathlib import Path
 
+import cv2
 import numpy as np
 import pytest
 
@@ -14,6 +14,70 @@ from tiny_retinaface import (
     read_image,
     read_image_url,
 )
+from tiny_retinaface.postprocess import postprocess
+
+# Some of the faces in images/test.jpg, checked by eye
+KNOWN_FACES = [
+    Face(
+        score=0.9997,
+        x=142,
+        y=322,
+        width=60,
+        height=72,
+        landmarks=[
+            Point(160, 348),
+            Point(187, 345),
+            Point(177, 362),
+            Point(165, 376),
+            Point(188, 374),
+        ],
+    ),
+    # Tilted
+    Face(
+        score=0.9718,
+        x=923,
+        y=216,
+        width=58,
+        height=79,
+        landmarks=[
+            Point(945, 237),
+            Point(964, 243),
+            Point(951, 254),
+            Point(941, 270),
+            Point(955, 275),
+        ],
+    ),
+    # At the top edge of the image
+    Face(
+        score=0.9392,
+        x=418,
+        y=-1,
+        width=42,
+        height=46,
+        landmarks=[
+            Point(434, 6),
+            Point(453, 5),
+            Point(448, 13),
+            Point(438, 27),
+            Point(454, 26),
+        ],
+    ),
+]
+
+
+def assert_same_face(face, expected):
+    """Compare faces, allowing for small differences between platforms."""
+
+    def coordinates(face):
+        points = [(point.x, point.y) for point in face.landmarks]
+        return np.array([(face.x, face.y), (face.width, face.height), *points])
+
+    assert face.score == pytest.approx(expected.score, abs=0.01)
+    np.testing.assert_allclose(coordinates(face), coordinates(expected), atol=2)
+
+
+def closest_face(faces, expected):
+    return min(faces, key=lambda f: abs(f.x - expected.x) + abs(f.y - expected.y))
 
 
 @pytest.fixture
@@ -33,6 +97,32 @@ def test_detect_face_color(test_image_path):
     faces = detect_faces(image)
 
     assert len(faces) == 22
+
+
+@pytest.mark.parametrize("expected", KNOWN_FACES)
+def test_detect_face_values(test_image_path, expected):
+    faces = detect_faces(read_image(test_image_path))
+
+    assert_same_face(closest_face(faces, expected), expected)
+
+
+def test_box_out_of_frame():
+    # Model outputs for a 32x32 image, with one detection: the second anchor, which
+    # is 32 pixels wide and centered on (4, 4)
+    boxes, scores, landmarks = (np.zeros((1, 42, n), np.float32) for n in (4, 2, 10))
+    scores[0, 1, 1] = 0.95
+
+    [[face]] = postprocess(
+        [boxes, scores, landmarks],
+        *(1, 3, 32, 32),
+        score_threshold=0.9,
+        top_scores=10,
+        nms_threshold=0.4,
+    )
+
+    # Boxes are not clipped, so that users can tell a face is partly out of frame
+    assert (face.x, face.y, face.width, face.height) == (-12, -12, 32, 32)
+    assert face.landmarks == [Point(4, 4)] * 5
 
 
 def test_detect_face_grayscale(test_image_path):
@@ -68,6 +158,32 @@ def test_detect_face_grayscale_batch(test_image_path, batch_size):
         assert len(faces) == 17
 
 
+@pytest.mark.parametrize("color_mode", ["COLOR", "GRAYSCALE"])
+def test_detect_face_batch_order(test_image_path, color_mode):
+    image = read_image(test_image_path, color_mode=color_mode)
+    images = [image, image[:, ::-1], np.zeros_like(image)]
+
+    output_batch = detect_faces(np.stack(images))
+
+    assert len(output_batch) == len(images)
+    assert output_batch[2] == []
+
+    # Each image gets the same faces as when it is processed alone
+    for faces, single_image in zip(output_batch, images):
+        expected_faces = detect_faces(single_image)
+        assert len(faces) == len(expected_faces)
+
+        for expected in expected_faces:
+            assert_same_face(closest_face(faces, expected), expected)
+
+
+def test_read_image_channel_order(tmp_path):
+    path = tmp_path / "red.png"
+    cv2.imwrite(str(path), np.full((4, 4, 3), (0, 0, 255), dtype=np.uint8))  # BGR
+
+    assert (read_image(path) == (255, 0, 0)).all()
+
+
 def test_detect_face_image_url(test_image_url):
     image = read_image_url(test_image_url)
     faces = detect_faces(image)
@@ -101,13 +217,52 @@ def test_unknown_option(test_image_path):
         detect_faces(image, score_treshold=0.1)
 
 
-def test_draw_faces(test_image_path):
+def test_draw_faces():
+    image = np.zeros((200, 200, 3), dtype=np.uint8)
+    landmarks = [
+        Point(50, 70),
+        Point(90, 70),
+        Point(70, 90),
+        Point(50, 115),
+        Point(90, 115),
+    ]
+    face = Face(score=0.9, x=20, y=30, width=100, height=120, landmarks=landmarks)
+
+    result = draw_faces(image, [face])
+
+    def color_at(x, y):
+        return tuple(result[y, x].tolist())
+
+    # Box, on the left, right and bottom edges. The score covers the top one.
+    assert color_at(20, 100) == (255, 0, 0)
+    assert color_at(120, 100) == (255, 0, 0)
+    assert color_at(70, 150) == (255, 0, 0)
+
+    # Landmarks, in RGB
+    assert [color_at(point.x, point.y) for point in landmarks] == [
+        (255, 0, 0),
+        (255, 255, 0),
+        (255, 0, 255),
+        (0, 255, 0),
+        (0, 0, 255),
+    ]
+
+    # Score, in white at the top of the box
+    assert (result[25:50, 20:120] == 255).all(axis=-1).any()
+
+    # Nothing is drawn elsewhere, or on the input image
+    assert color_at(105, 130) == (0, 0, 0)
+    assert color_at(10, 100) == (0, 0, 0)
+    assert not image.any()
+
+
+def test_draw_faces_file(test_image_path, tmp_path):
     image = read_image(test_image_path)
-    faces = detect_faces(image)
+    output = tmp_path / "faces.png"
 
-    draw_faces(image, faces, "tmp.jpg")
+    result = draw_faces(image, detect_faces(image), str(output))
 
-    os.remove("tmp.jpg")
+    np.testing.assert_array_equal(read_image(output), result)
 
 
 @pytest.mark.parametrize(
