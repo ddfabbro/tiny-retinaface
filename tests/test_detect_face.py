@@ -1,4 +1,6 @@
 import socket
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from importlib.metadata import version
 from pathlib import Path
 
@@ -88,9 +90,26 @@ def test_image_path():
 
 
 @pytest.fixture
-def test_image_url(test_image_path):
-    # A file:// URL, so the tests don't need a network connection
-    return test_image_path.as_uri()
+def server_url(test_image_path):
+    """URL of a local server, so the tests don't need a network connection."""
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            data = test_image_path.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data[:100] if self.path == "/truncated.jpg" else data)
+
+        def log_message(self, *args):
+            pass
+
+    with HTTPServer(("127.0.0.1", 0), Handler) as server:
+        thread = threading.Thread(target=server.serve_forever, args=(0.01,))
+        thread.start()
+        yield f"http://127.0.0.1:{server.server_port}"
+        server.shutdown()
+        thread.join()
 
 
 def test_detect_face_color(test_image_path):
@@ -185,11 +204,24 @@ def test_read_image_channel_order(tmp_path):
     assert (read_image(path) == (255, 0, 0)).all()
 
 
-def test_detect_face_image_url(test_image_url):
-    image = read_image_url(test_image_url)
-    faces = detect_faces(image)
+def test_read_image_url(server_url, test_image_path):
+    image = read_image_url(f"{server_url}/test.jpg")
 
-    assert len(faces) == 22
+    np.testing.assert_array_equal(image, read_image(test_image_path))
+
+
+def test_read_image_url_truncated(server_url):
+    with pytest.raises(OSError, match="IncompleteRead"):
+        read_image_url(f"{server_url}/truncated.jpg")
+
+
+def test_read_image_url_invalid(test_image_path):
+    with pytest.raises(ValueError, match="Invalid URL"):
+        read_image_url("http://127.0.0.1:1/my photo.jpg")
+
+    # Only downloads, so that a URL can't be used to read local files
+    with pytest.raises(ValueError, match="http://"):
+        read_image_url(test_image_path.as_uri())
 
 
 def test_detect_face_options(test_image_path):
@@ -218,9 +250,10 @@ def test_unknown_option(test_image_path):
         detect_faces(image, score_treshold=0.1)  # type: ignore[call-arg]
 
 
-def test_negative_top_scores(test_image_path):
-    with pytest.raises(ValueError, match="top_scores"):
-        detect_faces(read_image(test_image_path), top_scores=-1)
+@pytest.mark.parametrize("option", ["score_threshold", "top_scores", "nms_threshold"])
+def test_negative_options(option):
+    with pytest.raises(ValueError, match=option):
+        detect_faces(np.zeros((32, 32, 3)), **{option: -1})
 
 
 def test_unknown_color_mode(test_image_path):
@@ -291,6 +324,17 @@ def test_draw_faces_file(test_image_path, tmp_path):
     result = draw_faces(image, detect_faces(image), str(output))
 
     np.testing.assert_array_equal(read_image(output), result)
+
+
+def test_draw_faces_too_large(tmp_path):
+    output = tmp_path / "faces.jpg"
+
+    # JPEG images can't be larger than 65535 pixels. Depending on its version, OpenCV
+    # raises an error itself.
+    with pytest.raises((OSError, cv2.error)):
+        draw_faces(np.zeros((70000, 1, 3), np.uint8), [], output)
+
+    assert not output.exists()
 
 
 @pytest.mark.parametrize(

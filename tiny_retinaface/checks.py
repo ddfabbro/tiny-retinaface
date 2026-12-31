@@ -19,7 +19,7 @@ def is_inputs_color_batch(inputs: np.ndarray) -> bool:
 
 def check_inputs(inputs: np.ndarray) -> None:
     if not isinstance(inputs, np.ndarray):
-        raise TypeError("Inputs must be an ndarray")
+        raise TypeError(f"Inputs must be an ndarray, not {type(inputs).__name__}")
 
     if (
         not is_inputs_grayscale(inputs)

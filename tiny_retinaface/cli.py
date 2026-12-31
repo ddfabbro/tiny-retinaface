@@ -43,7 +43,7 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
 
 
 def process_image(source: str, args: argparse.Namespace) -> list[Face]:
-    is_url = source.startswith(("http://", "https://"))
+    is_url = source.lower().startswith(("http://", "https://"))
     image = read_image_url(source) if is_url else read_image(source)
 
     if image is None:

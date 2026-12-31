@@ -28,8 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `retina-face` afterwards to restore the files 0.1.0 overwrote.
 - `detect_faces` raises a `TypeError` for unknown options, such as a misspelled
   `score_threshold`, instead of ignoring them.
-- `detect_faces` raises a `ValueError` for empty images and negative `top_scores`,
-  and `read_image` and `read_image_url` for an unknown `color_mode`.
+- `detect_faces` raises a `ValueError` for empty images and negative options, and
+  `read_image` and `read_image_url` for an unknown `color_mode`.
+- `read_image_url` only accepts `http://` and `https://` URLs. It also read local
+  files from `file://` URLs before. Use `read_image` for those.
 - The dependencies have minimum versions: NumPy 1.24, OpenCV 4.7 and ONNX Runtime
   1.15.
 - `read_image` and `read_image_url` return `None` for empty files, as they do for
@@ -49,6 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Importing the package no longer fails with OpenCV 4.10 and older.
 - `draw_faces` raises an error when it can't save the image, instead of ignoring
   it, and supports non-ASCII paths on Windows.
+- `read_image_url` raises an `OSError` when a download is cut short and a
+  `ValueError` for malformed URLs, instead of errors from `http.client`.
 
 ## [0.1.0] - 2025-09-13
 

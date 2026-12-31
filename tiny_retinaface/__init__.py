@@ -50,8 +50,8 @@ def detect_faces(
 
     Raises:
         TypeError: If `inputs` is not an array.
-        ValueError: If `inputs` is empty or has an unsupported shape, or if
-            `top_scores` is negative.
+        ValueError: If `inputs` is empty or has an unsupported shape, or if an
+            option is negative.
 
     Examples:
         >>> from tiny_retinaface import read_image, detect_faces
@@ -62,8 +62,13 @@ def detect_faces(
 
     check_inputs(inputs)
 
-    if top_scores < 0:
-        raise ValueError(f"top_scores must not be negative: {top_scores}")
+    for name, value in (
+        ("score_threshold", score_threshold),
+        ("top_scores", top_scores),
+        ("nms_threshold", nms_threshold),
+    ):
+        if value < 0:
+            raise ValueError(f"{name} must not be negative: {value}")
 
     processed_inputs = preprocess(inputs)
 
