@@ -1,5 +1,6 @@
 """Lightweight face detection and facial landmarks."""
 
+from functools import cache
 from pathlib import Path
 
 import numpy as np
@@ -14,7 +15,11 @@ from .utils import draw_faces, read_image, read_image_url
 __version__ = "0.1.0"
 
 WEIGHTS_PATH = Path(__file__).with_name("weights.onnx")
-ONNX_SESSION = None
+
+
+@cache
+def load_session() -> ort.InferenceSession:
+    return ort.InferenceSession(str(WEIGHTS_PATH))
 
 
 def detect_faces(
@@ -50,8 +55,6 @@ def detect_faces(
         >>> image = read_image("images/test.jpg")
         >>> faces = detect_faces(image)
     """
-    global ONNX_SESSION
-
     check_image(image)
 
     for name, value in (
@@ -63,11 +66,7 @@ def detect_faces(
             raise ValueError(f"{name} must not be negative: {value}")
 
     processed_image = preprocess(image)
-
-    if ONNX_SESSION is None:
-        ONNX_SESSION = ort.InferenceSession(str(WEIGHTS_PATH))
-
-    outputs = ONNX_SESSION.run(None, {"input": processed_image})
+    outputs = load_session().run(None, {"input": processed_image})
     height, width = image.shape[:2]
 
     return postprocess(
