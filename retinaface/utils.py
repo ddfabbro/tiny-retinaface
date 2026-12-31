@@ -1,5 +1,6 @@
 import os
 from collections.abc import Iterable
+from pathlib import Path
 from typing import Any, Literal
 from urllib.request import urlopen
 
@@ -85,6 +86,9 @@ def draw_faces(
             cv2.circle(image, center, rel_size, color, -1)
 
     if filename:
-        cv2.imwrite(filename, image)
+        # Unlike cv2.imwrite, this supports non-ASCII paths on Windows and raises an
+        # error if the file can't be written
+        _, data = cv2.imencode(Path(filename).suffix, image)
+        Path(filename).write_bytes(data)
 
     return cv2.cvtColor(image, cv2.COLOR_RGB2BGR)

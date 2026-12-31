@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Type hints, which type checkers now pick up from the installed package.
 - `Face` and `Point` can be imported from `retinaface`.
 - `retinaface.__version__`.
+- `tiny-retinaface` command, which detects faces in image files and URLs and
+  prints them as JSON.
+- Examples for cropping faces, blurring faces and using a webcam.
 
 ### Changed
 
@@ -28,6 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `from retinaface import *` no longer raises a `TypeError`.
 - Importing the package no longer fails with OpenCV 4.10 and older.
+- `draw_faces` raises an error when it can't save the image, instead of ignoring
+  it, and supports non-ASCII paths on Windows.
 
 ## [0.1.0] - 2025-09-13
 
